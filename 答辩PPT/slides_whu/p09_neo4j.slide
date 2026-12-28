@@ -1,0 +1,113 @@
+<Slide style={{ width: 1280, height: 720, padding: '24px 52px', background: '#FFFFFF' }}>
+  <Image src="assets/whu_emblem.png" style={{ position: 'absolute', top: 24, right: 44, width: 38, height: 38 }} />
+  <Box style={{ height: 52, flexDirection: 'column', justifyContent: 'space-between' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 7, height: 28, background: '#115740' }} />
+      <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#0B3D2E' }}>Neo4j 数据底座：22,182 节点 · 115,974 关系 · 实库可查</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D8E0DB', width: '100%' }} />
+  </Box>
+
+  <Box style={{ marginTop: 12, height: 84, flexDirection: 'row', gap: 12 }}>
+    {[
+      ['22,182', '节点', '#115740'],
+      ['115,974', '关系', '#0B3D2E'],
+      ['16,507', '数据点', '#2E7D5B'],
+      ['101', '指标定义', '#002554'],
+      ['32 / 158', '公司 / 年报', '#C9A227'],
+    ].map((k, i) => (
+      <Box key={i} style={{ flex: 1, background: k[2], borderRadius: 8, padding: '10px 8px', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#FFFFFF' }}>{k[0]}</Text>
+        <Text style={{ fontSize: 16, color: '#D8E8E0' }}>{k[1]}</Text>
+      </Box>
+    ))}
+  </Box>
+
+  <Box style={{ marginTop: 12, height: 345, flexDirection: 'row', gap: 16 }}>
+    {/* 图谱结构可视化 */}
+    <Box style={{ flex: 1.15, background: '#F9FBFA', border: '1px solid #D8E0DB', borderRadius: 10, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>四层主链：数据点连接公司、指标与年报</Text>
+      <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D8E0DB', borderRadius: 8 }}>
+        <svg width={560} height={272} viewBox='0 0 560 272'>
+          <defs>
+            <marker id='a9' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0 0 L7 3.5 L0 7 z' fill='#2E7D5B' /></marker>
+            <marker id='b9' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0 0 L7 3.5 L0 7 z' fill='#C9A227' /></marker>
+          </defs>
+          {/* 中心数据点 */}
+          <rect x={222} y={112} width={116} height={52} rx={10} fill='#115740' />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={280} y={134} textAnchor='middle' fontSize={19} fontWeight='bold' fill='#FFFFFF'>数据点</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={280} y={153} textAnchor='middle' fontSize={15} fill='#C9E0D4'>16,507</text>
+          {/* 四周节点 */}
+          {[
+            [40, 22, '公司', '32', '#0B3D2E'],
+            [404, 22, '指标定义', '101', '#0B3D2E'],
+            [40, 202, '年报', '158', '#002554'],
+            [404, 202, '指标序列', '4,388', '#002554'],
+          ].map((n, i) => (
+            <g key={i}>
+              <rect x={n[0]} y={n[1]} width={116} height={48} rx={8} fill={n[4]} />
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={n[0] + 58} y={n[1] + 20} textAnchor='middle' fontSize={17} fontWeight='bold' fill='#FFFFFF'>{n[2]}</text>
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={n[0] + 58} y={n[1] + 39} textAnchor='middle' fontSize={15} fill='#C9E0D4'>{n[3]}</text>
+            </g>
+          ))}
+          {/* 连线 */}
+          <path d='M156 46 L232 112' stroke='#2E7D5B' strokeWidth={1.8} markerEnd='url(#a9)' />
+          <path d='M404 46 L328 112' stroke='#2E7D5B' strokeWidth={1.8} markerEnd='url(#a9)' />
+          <path d='M156 226 L232 164' stroke='#C9A227' strokeWidth={1.8} markerEnd='url(#b9)' />
+          <path d='M404 226 L328 164' stroke='#2E7D5B' strokeWidth={1.8} markerEnd='url(#a9)' />
+          {/* 关系名 */}
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={150} y={92} fontSize={14} fill='#2E7D5B'>披露 16,507</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={386} y={92} fontSize={14} fill='#2E7D5B'>属于指标 16,507</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={148} y={196} fontSize={14} fill='#8B6A10'>来源年报 16,507</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={398} y={196} fontSize={14} fill='#2E7D5B'>属于 16,507</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={280} y={268} textAnchor='middle' fontSize={13} fill='#8B97A8'>另有包含 49,521、规模相近 112、适用工具 16 等关系</text>
+        </svg>
+      </Box>
+    </Box>
+
+    {/* 关系分布与可核验 */}
+    <Box style={{ flex: 1, background: '#F4F8F6', border: '1px solid #C9DDD2', borderRadius: 10, padding: 12, flexDirection: 'column', gap: 7 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>关系分布（真实计数）</Text>
+      <Table
+        style={{ width: '100%', height: 142 }}
+        defaultTextStyle={{ fontSize: 16, textAlign: 'center', color: '#1A2230' }}
+        defaultCellStyle={{ border: { left: { width: 1, color: '#E4EBE7' }, right: { width: 1, color: '#E4EBE7' }, top: { width: 1, color: '#E4EBE7' }, bottom: { width: 1, color: '#E4EBE7' } } }}
+        cells={[
+          [
+            { text: '关系', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+            { text: '条数', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+            { text: '作用', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+          ],
+          ['包含', '49,521', '指标序列→数据点'],
+          ['披露 / 属于指标', '16,507 ×2', '公司→数据点→指标定义'],
+          ['来源于年报 / 维度', '16,507 ×2', '回指年报与口径'],
+        ]}
+      />
+      <Box style={{ height: 92, background: '#0B3D2E', borderRadius: 6, padding: 9, flexDirection: 'column', gap: 3 }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#C9E0D4' }}>实库核验：Browser 与 Bolt 指向同一库</Text>
+        <Text style={{ fontSize: 15, color: '#D8E8E0', lineHeight: 1.5 }}>
+          Browser 与 Agent 同读一库；每个数据点可回指 PDF 页序与原始行项目——
+          节点与关系是可查询的证据链，不是摆设。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+
+  <Box style={{ marginTop: 8, height: 132, flexDirection: 'row', gap: 14 }}>
+    {[
+      ['建库规模', '156 份年报抽取 531,865 个数字格、16,836 个数据名，先普查再定 101 指标，最终 16,507 数据点入库。'],
+      ['五段唯一键', '公司｜标准指标｜年份｜维度｜口径 唯一确定一个数值；补件保留、调整后优先、只存纯阿拉伯数字。'],
+      ['取数纪律', '第五层只从 Neo4j 读，单位入库统一换算为元；固定合并口径，避免母公司单体表混入。'],
+    ].map((k, i) => (
+      <Box key={i} style={{ flex: 1, border: '1px solid #D8E0DB', borderRadius: 8, padding: 12, flexDirection: 'column', gap: 5 }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#115740' }}>{k[0]}</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.4 }}>{k[1]}</Text>
+      </Box>
+    ))}
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 10, left: 52, right: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>见微知著 · 武汉大学</Text>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>09</Text>
+  </Box>
+</Slide>

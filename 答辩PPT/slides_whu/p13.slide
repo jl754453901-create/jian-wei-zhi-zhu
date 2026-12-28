@@ -1,0 +1,30 @@
+<Slide style={{ width: 1280, height: 720, padding: 0, background: '#0B3D2E' }}>
+  <Box style={{ position: 'relative', width: 1280, height: 720 }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 5, background: '#C9A227' }} />
+
+    {/* 白色横版校名标志 */}
+    <Image src="assets/whu_emblem_white.png" style={{ position: 'absolute', top: 24, right: 44, width: 38, height: 38 }} />
+
+    <Box style={{ position: 'absolute', top: 196, left: 72, width: 1136, flexDirection: 'column' }}>
+      <Text style={{ fontSize: 76, fontWeight: 'bold', color: '#FFFFFF', letterSpacing: 8, lineHeight: 1.1 }}>谢谢</Text>
+      <Box style={{ width: 92, height: 4, background: '#C9A227', marginTop: 24, marginBottom: 22 }} />
+      <Text style={{ fontSize: 20, color: '#D8E8E0', lineHeight: 1.6 }}>
+        面向多公司年报研究的知识图谱增强型数据分析 Agent 构建与评测
+      </Text>
+      <Text style={{ fontSize: 19, color: '#A9C4B8', lineHeight: 1.9, marginTop: 22, width: 980 }}>
+        感谢各位老师在百忙之中评阅本项目。从 156 份年报的表格解析、531,865 个数字格的逐格核对，
+        到 16,507 个数据点的图谱建模、七层链路的联调与评测，每一步都以「数字能回到原表」为底线。
+        也感谢开源社区提供的 PyMuPDF、Neo4j、ReportLab 等工具，让一个人也能完成从数据到报告的闭环。
+        限于个人能力与时间，系统仍有明显局限，恳请老师批评指正。
+      </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', bottom: 54, left: 72, right: 72, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+      <Box style={{ flexDirection: 'column', gap: 5 }}>
+        <Text style={{ fontSize: 18, color: '#8FA89C' }}>数据来源：156 份家电行业年报 PDF · 32 家公司 · 2021—2025</Text>
+        <Text style={{ fontSize: 17, color: '#6E8579' }}>所有数值均来自年报原文，可回溯至 PDF 页序与原表行项目</Text>
+      </Box>
+      <Text style={{ fontSize: 17, color: '#6E8579' }}>2026 年 11 月</Text>
+    </Box>
+  </Box>
+</Slide>

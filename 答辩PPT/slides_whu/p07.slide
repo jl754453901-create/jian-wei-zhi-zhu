@@ -1,0 +1,99 @@
+<Slide style={{ width: 1280, height: 720, padding: '24px 52px', background: '#FFFFFF' }}>
+  <Image src="assets/whu_emblem.png" style={{ position: 'absolute', top: 24, right: 44, width: 38, height: 38 }} />
+  <Box style={{ height: 52, flexDirection: 'column', justifyContent: 'space-between' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 7, height: 28, background: '#115740' }} />
+      <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#0B3D2E' }}>第四层 · 分析规划：定工具、定参数、定顺序</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D8E0DB', width: '100%' }} />
+  </Box>
+
+  <Box style={{ marginTop: 14, height: 367, flexDirection: 'row', gap: 18 }}>
+    {/* 规划流程 */}
+    <Box style={{ flex: 1, background: '#F9FBFA', border: '1px solid #D8E0DB', borderRadius: 10, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>两条规划路径，一道校验闸门</Text>
+      <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D8E0DB', borderRadius: 8 }}>
+        <svg width={530} height={248} viewBox='0 0 530 248'>
+          <rect x={10} y={92} width={92} height={56} rx={7} fill='#115740' />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={56} y={116} textAnchor='middle' fontSize={17} fontWeight='bold' fill='#FFFFFF'>子任务</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={56} y={132} textAnchor='middle' fontSize={14} fill='#C9E0D4'>来自第三层</text>
+
+          <rect x={125} y={44} width={136} height={52} rx={6} fill='#EAF2EE' stroke='#115740' strokeWidth={1} />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={193} y={64} textAnchor='middle' fontSize={16} fontWeight='bold' fill='#0B3D2E'>语义规划</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={193} y={80} textAnchor='middle' fontSize={14} fill='#4A5568'>模型读工具目录生成</text>
+
+          <rect x={125} y={144} width={136} height={52} rx={6} fill='#F4F8F6' stroke='#2E7D5B' strokeWidth={1} />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={193} y={164} textAnchor='middle' fontSize={16} fontWeight='bold' fill='#0B3D2E'>规则回退</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={193} y={180} textAnchor='middle' fontSize={14} fill='#4A5568'>子任务→工具映射表</text>
+
+          {[70, 170].map((y, i) => (
+            <path key={i} d={`M102 120 Q116 120 124 ${y}`} stroke='#2E7D5B' strokeWidth={1.3} fill='none' markerEnd='url(#a7)' />
+          ))}
+
+          <rect x={277} y={80} width={120} height={78} rx={6} fill='#C9A227' />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={337} y={106} textAnchor='middle' fontSize={16} fontWeight='bold' fill='#1A2230'>校验闸门</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={337} y={126} textAnchor='middle' fontSize={14} fill='#4A3A10'>工具·参数·必填</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={337} y={146} textAnchor='middle' fontSize={14} fill='#4A3A10'>不过即回退</text>
+          
+          {[70, 170].map((y, i) => (
+            <path key={i} d={`M254 ${y} Q268 ${y} 275 118`} stroke='#2E7D5B' strokeWidth={1.3} fill='none' markerEnd='url(#a7)' />
+          ))}
+
+          <rect x={414} y={80} width={113} height={78} rx={7} fill='#0B3D2E' />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={470} y={104} textAnchor='middle' fontSize={16} fontWeight='bold' fill='#FFFFFF'>执行计划</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={470} y={124} textAnchor='middle' fontSize={14} fill='#A9C4B8'>步骤与参数</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={470} y={144} textAnchor='middle' fontSize={14} fill='#A9C4B8'>反推字段</text>
+          <path d='M390 118 L412 118' stroke='#0B3D2E' strokeWidth={1.5} markerEnd='url(#a7)' />
+          <defs><marker id='a7' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0 0 L7 3.5 L0 7 z' fill='#2E7D5B' /></marker></defs>
+
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={10} y={220} fontSize={15} fill='#8B97A8'>参数会做别名归一：current_field → current_cols；revenue_field → revenue</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={10} y={236} fontSize={15} fill='#8B97A8'>反推出的字段清单，就是第五层要取的数据</text>
+        </svg>
+      </Box>
+    </Box>
+
+    {/* 映射表 */}
+    <Box style={{ flex: 1, background: '#F4F8F6', border: '1px solid #C9DDD2', borderRadius: 10, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>13 条硬映射 + 32 项工具注册表</Text>
+      <Table
+        style={{ width: '100%', height: 246 }}
+        defaultTextStyle={{ fontSize: 17, textAlign: 'center', color: '#1A2230' }}
+        defaultCellStyle={{ border: { left: { width: 1, color: '#E4EBE7' }, right: { width: 1, color: '#E4EBE7' }, top: { width: 1, color: '#E4EBE7' }, bottom: { width: 1, color: '#E4EBE7' } } }}
+        cells={[
+          [
+            { text: '子任务', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+            { text: '工具', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+            { text: '真实参数', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+          ],
+          ['计算增长率', '增长率分析', 'current_cols / previous_cols'],
+          ['计算净利率', '财务比率分析', 'revenue / profit'],
+          ['现金流比', '现金流质量分析', 'cashflow / revenue / profit'],
+          ['横向比较', '分组比较', 'group_col / value_cols'],
+          ['综合评价', 'TOPSIS', 'id_col / columns'],
+          ['趋势 / 聚类 / 回归', '对应工具', 'columns / y_col'],
+        ]}
+      />
+      <Text style={{ fontSize: 17.5, color: '#4A5568', lineHeight: 1.5 }}>
+        注册表为每个工具记录文件名与用途；参数协议限定真实参数名，模型写出的语义化名字必须归一后才能执行。
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ marginTop: 12, height: 155, flexDirection: 'row', gap: 14 }}>
+    {[
+      ['为什么保留两条路径', '模型能处理规则表覆盖不到的工具组合，但输出必须过校验；不过就回退，保证链路不会因为模型失误而中断。'],
+      ['规划层不读数据', '只产出步骤与参数，不执行、不取数。真正的取数在第五层，计算在第六层。'],
+      ['反推检索字段', '把参数里出现、且存在于 480 个字段目录中的字段去重，作为第五层的取数清单，避免多取或漏取。'],
+    ].map((k, i) => (
+      <Box key={i} style={{ flex: 1, border: '1px solid #D8E0DB', borderRadius: 8, padding: 12, flexDirection: 'column', gap: 6 }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#115740' }}>{k[0]}</Text>
+        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.55 }}>{k[1]}</Text>
+      </Box>
+    ))}
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 10, left: 52, right: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>见微知著 · 武汉大学</Text>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>07</Text>
+  </Box>
+</Slide>

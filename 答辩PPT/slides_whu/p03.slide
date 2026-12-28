@@ -1,0 +1,76 @@
+<Slide style={{ width: 1280, height: 720, padding: '24px 52px', background: '#FFFFFF' }}>
+  <Image src="assets/whu_emblem.png" style={{ position: 'absolute', top: 24, right: 44, width: 38, height: 38 }} />
+  <Box style={{ height: 52, flexDirection: 'column', justifyContent: 'space-between' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 7, height: 28, background: '#115740' }} />
+      <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#0B3D2E' }}>Agent 层次：七层职责，两组合并</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D8E0DB', width: '100%' }} />
+  </Box>
+
+  <Box style={{ marginTop: 14, height: 392, background: '#F9FBFA', border: '1px solid #D8E0DB', borderRadius: 10, padding: 12 }}>
+    <svg width={1100} height={366} viewBox='0 0 1100 366'>
+      {/* 理解层合并框 */}
+      <rect x={148} y={44} width={304} height={236} rx={12} fill='#EAF2EE' stroke='#115740' strokeWidth={1.5} strokeDasharray='6,4' />
+      <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={300} y={32} textAnchor='middle' fontSize={18} fontWeight='bold' fill='#115740'>理解层 · 只做理解，不执行计算</text>
+
+      {/* 分析层合并框 */}
+      <rect x={470} y={44} width={462} height={236} rx={12} fill='#F4F8F6' stroke='#2E7D5B' strokeWidth={1.5} strokeDasharray='6,4' />
+      <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={701} y={32} textAnchor='middle' fontSize={18} fontWeight='bold' fill='#2E7D5B'>分析层 · 只做取数与计算</text>
+
+      {/* 七个节点 */}
+      {[
+        [10, 112, 'L1', '交互层', '接收问题', '进度回传', '#0B3D2E'],
+        [162, 130, 'L2', '意图识别', '判断要什么', '字段/年份/任务', '#115740'],
+        [306, 130, 'L3', '需求拆分', '拆成子任务', '派生指标还原', '#115740'],
+        [482, 138, 'L4', '分析规划', '选工具与参数', '32 项注册表', '#2E7D5B'],
+        [630, 138, 'L5', '数据检索', '从图取数', '唯一事实源', '#2E7D5B'],
+        [778, 138, 'L6', '工具执行', '独立计算', '统一证据格式', '#2E7D5B'],
+        [950, 132, 'L7', '报告生成', '组织语言', '校验与导出', '#002554'],
+      ].map((n, i) => (
+        <g key={i}>
+          <rect x={n[0]} y={112} width={n[1]} height={140} rx={9} fill={n[6]} />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={n[0] + n[1] / 2} y={140} textAnchor='middle' fontSize={18} fontWeight='bold' fill='#C9E0D4'>{n[2]}</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={n[0] + n[1] / 2} y={170} textAnchor='middle' fontSize={16} fontWeight='bold' fill='#FFFFFF'>{n[3]}</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={n[0] + n[1] / 2} y={198} textAnchor='middle' fontSize={17} fill='#D8E8E0'>{n[4]}</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={n[0] + n[1] / 2} y={222} textAnchor='middle' fontSize={16} fill='#A9C4B8'>{n[5]}</text>
+        </g>
+      ))}
+
+      {/* 主链箭头 */}
+      {[[130, 182], [452, 182], [932, 182]].map((p, i) => (
+        <path key={i} d={`M${p[0]} ${p[1]} L${p[0] + 16} ${p[1]}`} stroke='#0B3D2E' strokeWidth={2.5} markerEnd='url(#aw)' />
+      ))}
+      <defs><marker id='aw' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0 0 L9 4.5 L0 9 z' fill='#0B3D2E' /></marker></defs>
+
+      {/* 图谱底座 */}
+      <rect x={560} y={300} width={280} height={44} rx={8} fill='#C9A227' />
+      <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={700} y={320} textAnchor='middle' fontSize={15} fontWeight='bold' fill='#1A2230'>Neo4j 知识图谱 · 唯一事实源</text>
+      <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={700} y={337} textAnchor='middle' fontSize={16} fill='#4A3A10'>22,182 节点 / 115,974 关系</text>
+      <path d='M700 300 L700 252' stroke='#C9A227' strokeWidth={2} markerEnd='url(#aw2)' />
+      <defs><marker id='aw2' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0 0 L9 4.5 L0 9 z' fill='#C9A227' /></marker></defs>
+
+      {/* 输入输出标注 */}
+      <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={76} y={100} textAnchor='middle' fontSize={16} fill='#8B97A8'>中文问题</text>
+      <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={1016} y={100} textAnchor='middle' fontSize={16} fill='#8B97A8'>研报 + PDF</text>
+    </svg>
+  </Box>
+
+  <Box style={{ marginTop: 12, height: 168, flexDirection: 'row', gap: 16 }}>
+    {[
+      ['七个职责边界，不是一个模型', '每一层都有明确的输入输出契约：上一层的返回结构就是下一层的输入，层与层之间不靠自然语言猜。'],
+      ['两组合并：理解与分析', 'L2+L3 合并为理解层，只把中文问题变成结构化需求；L4+L5+L6 合并为分析层，只负责取数与独立计算。'],
+      ['中间夹一个唯一事实源', 'L5 只能从 Neo4j 取数，库不可用则交付缺口说明；L6 每个结果都带证据字段，供 L7 逐条引用。'],
+    ].map((k, i) => (
+      <Box key={i} style={{ flex: 1, border: '1px solid #D8E0DB', borderRadius: 8, padding: 13, flexDirection: 'column', gap: 6 }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#115740' }}>{k[0]}</Text>
+        <Text style={{ fontSize: 19, color: '#4A5568', lineHeight: 1.55 }}>{k[1]}</Text>
+      </Box>
+    ))}
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 10, left: 52, right: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>见微知著 · 武汉大学</Text>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>03</Text>
+  </Box>
+</Slide>

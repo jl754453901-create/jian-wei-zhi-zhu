@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>见微知著 · 知识图谱概览</title>
+<style>
+body{font-family:"Microsoft YaHei",system-ui,sans-serif;background:#f6f8fb;color:#1c2530;margin:0;padding:32px}
+h1{font-size:26px;margin:0 0 6px} .sub{color:#5b6b7f;font-size:13px;margin-bottom:24px}
+.cards{display:flex;gap:14px;margin-bottom:26px;flex-wrap:wrap}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px 22px;min-width:150px}
+.card .k{font-size:12px;color:#5b6b7f} .card .v{font-size:26px;font-weight:600;color:#1e4fa8}
+h2{font-size:16px;margin:26px 0 10px;padding-left:10px;border-left:4px solid #1e4fa8}
+table{border-collapse:collapse;background:#fff;width:100%;font-size:13px;border:1px solid #e2e8f0}
+th,td{padding:7px 12px;border-bottom:1px solid #eef2f7;text-align:left}
+th{background:#eef3fb;font-weight:600;color:#31435c} .n{text-align:right;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+</style></head><body>
+<h1>见微知著 · 知识图谱概览</h1>
+<div class="sub">生成时间 2026-11-25 21:48　来源：Neo4j 本地库</div>
+<div class="cards">
+  <div class="card"><div class="k">节点总数</div><div class="v">22,182</div></div>
+  <div class="card"><div class="k">关系总数</div><div class="v">115,974</div></div>
+  <div class="card"><div class="k">公司</div><div class="v">32</div></div>
+  <div class="card"><div class="k">数据点</div><div class="v">16,507</div></div>
+</div>
+<h2>节点分层</h2>
+<table><tr><th>层</th><th>标签</th><th class="n">数量</th><th>说明</th></tr><tr><td>实体层</td><td><b>年报</b></td><td class='n'>158</td><td>公司-年份，一篇年报一个节点</td></tr><tr><td>实体层</td><td><b>公司</b></td><td class='n'>32</td><td>32 家家电及零部件公司</td></tr><tr><td>实体层</td><td><b>行业分类</b></td><td class='n'>3</td><td>家电 / 零部件 / 其他相关企业</td></tr><tr><td>实体层</td><td><b>行业</b></td><td class='n'>1</td><td>家电行业总根</td></tr><tr><td>数据层</td><td><b>数据点</b></td><td class='n'>16,507</td><td>一条财务事实：公司+指标+年份+维度+口径</td></tr><tr><td>数据层</td><td><b>指标定义</b></td><td class='n'>101</td><td>标准科目，含派生指标公式</td></tr><tr><td>数据层</td><td><b>指标分类</b></td><td class='n'>6</td><td>规模/盈利/营运/产能/现金流</td></tr><tr><td>数据层</td><td><b>维度值</b></td><td class='n'>1</td><td>当前仅全公司</td></tr><tr><td>对比轴</td><td><b>指标序列</b></td><td class='n'>4,388</td><td>同公司同指标跨年</td></tr><tr><td>对比轴</td><td><b>指标年度</b></td><td class='n'>804</td><td>跨公司同年同指标</td></tr><tr><td>对比轴</td><td><b>公司年度</b></td><td class='n'>158</td><td>同公司同年跨指标</td></tr><tr><td>知识层</td><td><b>分析任务</b></td><td class='n'>16</td><td>16 类研究问题</td></tr><tr><td>知识层</td><td><b>分析工具</b></td><td class='n'>7</td><td>任务可用的计算工具</td></tr></table>
+<div class="grid">
+<div><h2>关系类型</h2><table><tr><th>类型</th><th class="n">条数</th></tr><tr><td>包含</td><td class='n'>49,521</td></tr><tr><td>属于指标</td><td class='n'>16,507</td></tr><tr><td>披露</td><td class='n'>16,507</td></tr><tr><td>来源于年报</td><td class='n'>16,507</td></tr><tr><td>维度</td><td class='n'>16,507</td></tr><tr><td>下一年</td><td class='n'>126</td></tr><tr><td>规模相近</td><td class='n'>112</td></tr><tr><td>属于</td><td class='n'>96</td></tr><tr><td>包含公司</td><td class='n'>32</td></tr><tr><td>需要指标</td><td class='n'>28</td></tr><tr><td>适用工具</td><td class='n'>16</td></tr><tr><td>依赖</td><td class='n'>12</td></tr><tr><td>包含分类</td><td class='n'>3</td></tr></table></div>
+<div><h2>示例：2024 年营业收入 Top5</h2><table><tr><th>公司</th><th class="n">亿元</th></tr><tr><td>美的集团</td><td class='n'>4,071.50</td></tr><tr><td>海尔智家</td><td class='n'>2,859.81</td></tr><tr><td>格力电器</td><td class='n'>1,891.64</td></tr><tr><td>四川长虹</td><td class='n'>1,036.91</td></tr><tr><td>海信家电</td><td class='n'>927.46</td></tr></table>
+<h2>示例：美的营业收入五年</h2><table><tr><th>年份</th><th class="n">亿元</th></tr><tr><td>2021</td><td class='n'>3,412.33</td></tr><tr><td>2022</td><td class='n'>3,439.18</td></tr><tr><td>2023</td><td class='n'>3,720.37</td></tr><tr><td>2024</td><td class='n'>4,071.50</td></tr><tr><td>2025</td><td class='n'>4,564.52</td></tr></table></div>
+</div></body></html>

@@ -1,0 +1,101 @@
+<Slide style={{ width: 1280, height: 720, padding: '24px 52px', background: '#FFFFFF' }}>
+  <Image src="assets/whu_emblem.png" style={{ position: 'absolute', top: 24, right: 44, width: 38, height: 38 }} />
+  <Box style={{ height: 52, flexDirection: 'column', justifyContent: 'space-between' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 7, height: 28, background: '#115740' }} />
+      <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#0B3D2E' }}>评测：先回溯定位，再谈模型选型</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D8E0DB', width: '100%' }} />
+  </Box>
+
+  <Box style={{ marginTop: 14, height: 388, flexDirection: 'row', gap: 18 }}>
+    {/* 回溯机制 */}
+    <Box style={{ flex: 1, background: '#F9FBFA', border: '1px solid #D8E0DB', borderRadius: 10, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>回溯机制：第七层的问题，往往不在第七层</Text>
+      <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D8E0DB', borderRadius: 8 }}>
+        <svg width={530} height={250} viewBox='0 0 530 250'>
+          {[
+            [10, '报告异常', '数字或结论', '#A8452F'],
+            [116, '第六层', '结果为空', '#C9A227'],
+            [222, '第五层', '字段口径错', '#C9A227'],
+            [328, '第四层', '工具参数错', '#115740'],
+            [434, '第三层', '子任务漏', '#115740'],
+          ].map((n, i) => (
+            <g key={i}>
+              <rect x={n[0]} y={28} width={92} height={58} rx={6} fill={n[3]} />
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={n[0] + 46} y={52} textAnchor='middle' fontSize={16} fontWeight='bold' fill={i === 1 || i === 2 ? '#1A2230' : '#FFFFFF'}>{n[1]}</text>
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={n[0] + 46} y={68} textAnchor='middle' fontSize={13.5} fill={i === 1 || i === 2 ? '#4A3A10' : '#E8F2EC'}>{n[2]}</text>
+              {i < 4 && <path d={`M${n[0] + 92} 57 L${n[0] + 102} 57`} stroke='#8B97A8' strokeWidth={1.4} markerEnd='url(#a11)' />}
+            </g>
+          ))}
+          <defs><marker id='a11' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0 0 L7 3.5 L0 7 z' fill='#8B97A8' /></marker></defs>
+
+          
+          
+
+          <rect x={10} y={104} width={510} height={84} rx={6} fill='#F4F8F6' stroke='#C9DDD2' strokeWidth={1} />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={24} y={122} fontSize={15} fontWeight='bold' fill='#0B3D2E'>每层留痕，才能逐层回溯</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={24} y={140} fontSize={14.5} fill='#4A5568'>L6 记录工具名、参数、样本数、错误</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={24} y={156} fontSize={14.5} fill='#4A5568'>L5 记录字段、口径、PDF 页序与行项目</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={24} y={172} fontSize={14.5} fill='#4A5568'>L4 记录步骤、参数与规划来源（模型 / 规则）</text>
+
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={10} y={210} fontSize={15} fill='#8B97A8'>结论：报告写得不好，先看证据包是否完整，再往上游查</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={10} y={228} fontSize={15} fill='#8B97A8'>而不是直接改提示词或换模型</text>
+        </svg>
+      </Box>
+    </Box>
+
+    {/* 模型选型 */}
+    <Box style={{ flex: 1, background: '#F4F8F6', border: '1px solid #C9DDD2', borderRadius: 10, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>模型选取：按层分工，不盲目追旗舰</Text>
+      <Table
+        style={{ width: '100%', height: 168 }}
+        defaultTextStyle={{ fontSize: 16, textAlign: 'center', color: '#1A2230' }}
+        defaultCellStyle={{ border: { left: { width: 1, color: '#E4EBE7' }, right: { width: 1, color: '#E4EBE7' }, top: { width: 1, color: '#E4EBE7' }, bottom: { width: 1, color: '#E4EBE7' } } }}
+        cells={[
+          [
+            { text: '角色', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+            { text: '模型', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+            { text: '理由', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+          ],
+          ['意图 / 规划', 'doubao-seed-evolving', '快、JSON 稳'],
+          ['报告撰写', 'deepseek-v4-pro-ga', '守数字、长文'],
+          ['备选', 'kimi-k3-1-pro', '文笔好但更慢'],
+        ]}
+      />
+      <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: 8, flexDirection: 'column', gap: 3 }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0B3D2E' }}>同一道写作题的实测（120 字，只许用给定数字）</Text>
+        <Text style={{ fontSize: 15.5, color: '#4A5568', lineHeight: 1.5 }}>
+          deepseek-v4-pro 6.2s · kimi-k3 13.8s · doubao-2.1-pro 48.5s
+        </Text>
+        <Text style={{ fontSize: 15.5, color: '#4A5568', lineHeight: 1.5 }}>
+          三者都做到零越界数字；旗舰豆包文笔最好，但长报告等不起。
+        </Text>
+      </Box>
+      <Text style={{ fontSize: 16.5, color: '#4A5568', lineHeight: 1.45, marginTop: 'auto' }}>
+        思考强度也按层设：意图 low、规划 minimal、报告 high，避免入口慢、正文浅。
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ marginTop: 12, height: 212, flexDirection: 'column', gap: 8 }}>
+    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#115740' }}>几处刻意的特殊处理</Text>
+    <Box style={{ flexDirection: 'row', gap: 12 }}>
+      {[
+        ['第二层：模型只给候选', '大模型读任务目录后只输出候选任务与字段，必须通过任务 ID、指标目录、公司目录三道校验；不过即丢弃，静默回退规则识别，不让模型直接决定结果。'],
+        ['第五层：降级不停', '库不可用、检索为空不再中断：交付缺口说明，写清做到哪、缺什么、下一步怎么办。任何情况都有文件，不空手交付。'],
+        ['第七层：质检不阻断', '表述校验与事实校验只打分、只警告；同分保留初稿，修订失败也交付初稿。保证有结果，但不为有结果而编造结果。'],
+      ].map((k, i) => (
+        <Box key={i} style={{ flex: 1, border: '1px solid #D8E0DB', borderRadius: 8, padding: 12, flexDirection: 'column', gap: 5 }}>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0B3D2E' }}>{k[0]}</Text>
+          <Text style={{ fontSize: 17.5, color: '#4A5568', lineHeight: 1.55 }}>{k[1]}</Text>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 10, left: 52, right: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>见微知著 · 武汉大学</Text>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>13</Text>
+  </Box>
+</Slide>

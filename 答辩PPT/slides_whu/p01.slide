@@ -1,0 +1,62 @@
+<Slide style={{ width: 1280, height: 720, padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ position: 'relative', width: 1280, height: 720 }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 18, height: 720, background: '#115740' }} />
+    <Box style={{ position: 'absolute', top: 0, left: 18, width: 6, height: 720, background: '#C9A227' }} />
+
+    <Image src="assets/whu_emblem.png" style={{ position: 'absolute', top: 30, right: 46, width: 56, height: 56 }} />
+
+    <Box style={{ position: 'absolute', top: 34, left: 72, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 16, color: '#115740', fontWeight: 'bold', letterSpacing: 2 }}>武汉大学 · 项目答辩</Text>
+      <Text style={{ fontSize: 18, color: '#8B97A8', letterSpacing: 1 }}>WUHAN UNIVERSITY</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 150, left: 72, width: 760, flexDirection: 'column' }}>
+      <Text style={{ fontSize: 74, fontWeight: 'bold', color: '#0B3D2E', lineHeight: 1.05, letterSpacing: 4 }}>见微知著</Text>
+      <Box style={{ width: 88, height: 4, background: '#C9A227', marginTop: 20, marginBottom: 22 }} />
+      <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#115740', lineHeight: 1.55 }}>
+        面向多公司年报研究的知识图谱增强型<br />数据分析 Agent 构建与评测
+      </Text>
+      <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.85, marginTop: 18 }}>
+        用自然语言提出研究问题，系统自主理解意图、从知识图谱取数、调用独立算法完成计算，
+        并依据真实年报数据生成结构化研究报告。结论可回溯到 PDF 原表的具体页与单元格。
+      </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 138, right: 54, width: 380, height: 340 }}>
+      <svg width={380} height={340} viewBox='0 0 380 340'>
+        <rect x={0} y={6} width={380} height={328} rx={14} fill='#F4F8F6' stroke='#D8E0DB' strokeWidth={1} />
+        {[
+          [62, '年报 PDF', '#115740', '156 份原始披露'],
+          [136, '知识图谱', '#2E7D5B', '16,507 个数据点'],
+          [210, '分析 Agent', '#C9A227', '理解 · 规划 · 计算'],
+          [284, '研究报告', '#002554', '可核验 · 可导出'],
+        ].map((n, i) => (
+          <g key={i}>
+            <rect x={64} y={n[0] - 28} width={252} height={56} rx={8} fill='#FFFFFF' stroke={n[2]} strokeWidth={1.5} />
+            <circle cx={86} cy={n[0] - 3} r={9} fill={n[2]} />
+            <text x={104} y={n[0] - 1} fontSize={15} fontWeight='bold' fill='#0B3D2E' fontFamily='Microsoft YaHei, SimHei, sans-serif'>{n[1]}</text>
+            <text x={104} y={n[0] + 19} fontSize={15.5} fill='#8B97A8' fontFamily='Microsoft YaHei, SimHei, sans-serif'>{n[3]}</text>
+            {i < 3 && <path d={`M190 ${n[0] + 28} L190 ${n[0] + 46}`} stroke='#115740' strokeWidth={1.4} strokeDasharray='4,3' markerEnd='url(#arrow1)' />}
+          </g>
+        ))}
+        <defs><marker id='arrow1' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0 0 L7 3.5 L0 7 z' fill='#115740' /></marker></defs>
+        <text x={190} y={332} textAnchor='middle' fontSize={15.5} fill='#8B97A8' fontFamily='Microsoft YaHei, SimHei, sans-serif'>数据不进入大模型 · 数值由程序计算</text>
+      </svg>
+    </Box>
+
+    <Box style={{ position: 'absolute', bottom: 0, left: 0, width: 1280, height: 96, background: '#0B3D2E', flexDirection: 'row', alignItems: 'center', paddingLeft: 72, paddingRight: 72, justifyContent: 'space-between' }}>
+      <Box style={{ flexDirection: 'row', gap: 44 }}>
+        {[['156', '份年报'], ['32', '家公司'], ['2021—2025', '年份'], ['16,507', '数据点']].map((k, i) => (
+          <Box key={i} style={{ flexDirection: 'column', gap: 2 }}>
+            <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.1 }}>{k[0]}</Text>
+            <Text style={{ fontSize: 16, color: '#A9C4B8' }}>{k[1]}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ flexDirection: 'column', gap: 4, alignItems: 'flex-end' }}>
+        <Text style={{ fontSize: 19, color: '#D8E8E0' }}>答辩汇报</Text>
+        <Text style={{ fontSize: 17, color: '#8FA89C' }}>2026 年 11 月</Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

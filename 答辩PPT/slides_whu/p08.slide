@@ -1,0 +1,99 @@
+<Slide style={{ width: 1280, height: 720, padding: '24px 52px', background: '#FFFFFF' }}>
+  <Image src="assets/whu_emblem.png" style={{ position: 'absolute', top: 24, right: 44, width: 38, height: 38 }} />
+  <Box style={{ height: 52, flexDirection: 'column', justifyContent: 'space-between' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 7, height: 28, background: '#115740' }} />
+      <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#0B3D2E' }}>第五层 · 数据检索：唯一取数口，每个数字都能回溯</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D8E0DB', width: '100%' }} />
+  </Box>
+
+  <Box style={{ marginTop: 14, height: 367, flexDirection: 'row', gap: 18 }}>
+    {/* 主链 */}
+    <Box style={{ flex: 1, background: '#F9FBFA', border: '1px solid #D8E0DB', borderRadius: 10, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>沿四层主链取数</Text>
+      <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D8E0DB', borderRadius: 8 }}>
+        <svg width={530} height={252} viewBox='0 0 530 252'>
+          {[
+            [10, '公司'], [140, '数据点'], [270, '指标定义'], [400, '指标分类'],
+          ].map((n, i) => (
+            <g key={i}>
+              <rect x={n[0]} y={26} width={104} height={50} rx={8} fill={i === 1 ? '#115740' : '#0B3D2E'} />
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={n[0] + 52} y={56} textAnchor='middle' fontSize={19} fontWeight='bold' fill='#FFFFFF'>{n[1]}</text>
+              {i < 3 && <path d={`M${n[0] + 104} 51 L${n[0] + 124} 51`} stroke='#2E7D5B' strokeWidth={1.8} markerEnd='url(#a8)' />}
+            </g>
+          ))}
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={126} y={20} textAnchor='middle' fontSize={15} fill='#2E7D5B'>披露</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={256} y={20} textAnchor='middle' fontSize={15} fill='#2E7D5B'>属于指标</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={386} y={20} textAnchor='middle' fontSize={15} fill='#2E7D5B'>属于</text>
+          <defs><marker id='a8' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0 0 L7 3.5 L0 7 z' fill='#2E7D5B' /></marker></defs>
+
+          {/* 数据点属性 */}
+          <path d='M192 76 L192 96' stroke='#C9A227' strokeWidth={1.5} />
+          <rect x={40} y={96} width={430} height={88} rx={7} fill='#F4F8F6' stroke='#C9A227' strokeWidth={1} />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={54} y={114} fontSize={15} fontWeight='bold' fill='#4A3A10'>数据点携带的属性（取数时一并返回）</text>
+          {[
+            ['数值', '纯数字'], ['单位', '元/千元/万元'], ['年份', '2021—2025'],
+            ['口径', '合并'], ['PDF 页序', '可回指'], ['原表行项目', '可核对'],
+          ].map((n, i) => (
+            <g key={i}>
+              <rect x={54 + (i % 3) * 140} y={124 + Math.floor(i / 3) * 26} width={132} height={20} rx={4} fill='#FFFFFF' stroke='#D8E0DB' strokeWidth={0.8} />
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={60 + (i % 3) * 140} y={138 + Math.floor(i / 3) * 26} fontSize={14} fill='#0B3D2E'>{n[0]}：{n[1]}</text>
+            </g>
+          ))}
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={40} y={208} fontSize={15} fill='#8B97A8'>单位在入库时统一换算：元 / 千元 / 万元 / 百万元 / 亿元 → 元</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={40} y={224} fontSize={15} fill='#8B97A8'>查询固定「口径 = 合并」，避免母公司单体表混入</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={40} y={240} fontSize={15} fill='#8B97A8'>问“同行”时按规模相近关系扩维，1 家自动补到可比公司</text>
+          <defs><marker id='a8' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0 0 L7 3.5 L0 7 z' fill='#2E7D5B' /></marker></defs>
+        </svg>
+      </Box>
+    </Box>
+
+    {/* 宽表与证据 */}
+    <Box style={{ flex: 1, background: '#F4F8F6', border: '1px solid #C9DDD2', borderRadius: 10, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>返回宽表 + 数值来源</Text>
+      <Table
+        style={{ width: '100%', height: 142 }}
+        defaultTextStyle={{ fontSize: 17, textAlign: 'center', color: '#1A2230' }}
+        defaultCellStyle={{ border: { left: { width: 1, color: '#E4EBE7' }, right: { width: 1, color: '#E4EBE7' }, top: { width: 1, color: '#E4EBE7' }, bottom: { width: 1, color: '#E4EBE7' } } }}
+        cells={[
+          [
+            { text: '公司', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+            { text: '营业收入_2024', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+            { text: '营业收入_2023', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+          ],
+          ['海尔智家', '2,859.81 亿', '2,614.28 亿'],
+          ['美的集团', '4,071.50 亿', '3,720.37 亿'],
+          ['格力电器', '1,891.64 亿', '2,039.79 亿'],
+        ]}
+      />
+      <Box style={{ flex: 1, background: '#0B3D2E', borderRadius: 6, padding: 10 }}>
+        <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#C9E0D4', marginBottom: 4 }}>每个数字附带的来源记录</Text>
+        <Text style={{ fontSize: 15.5, color: '#D8E8E0', lineHeight: 1.65, fontFamily: 'Consolas, monospace' }}>
+          {`{"公司名":"美的集团","指标":"归母净利润",`}<br />
+          {` "年份":2024,"数值":"38537237000.00","单位":"元",`}<br />
+          {` "PDF页序":9,"原表行项目":"…净利润（千元）",`}<br />
+          {` "年份依据":"表头年份","口径":"合并"}`}
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+
+  <Box style={{ marginTop: 12, height: 149, flexDirection: 'row', gap: 14 }}>
+    {[
+      ['降级不停，缺口留痕', '库不可用或检索为空时仍交付缺口说明；部分字段缺失照常计算并在报告中标注。不换数据源、不用近似字段、不编数字。'],
+      ['只取数，不做计算', '这一层只负责读取、单位换算和口径过滤；比率、增长率等一律留给第六层的独立算法。'],
+      ['证据先于结论', '返回的每一行数据都带 PDF 页序、来源文件与行项目；第七层写作时引用的是这些字段，而不是模型记忆。'],
+    ].map((k, i) => (
+      <Box key={i} style={{ flex: 1, border: '1px solid #D8E0DB', borderRadius: 8, padding: 12, flexDirection: 'column', gap: 6 }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#115740' }}>{k[0]}</Text>
+        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.55 }}>{k[1]}</Text>
+      </Box>
+    ))}
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 10, left: 52, right: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>见微知著 · 武汉大学</Text>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>08</Text>
+  </Box>
+</Slide>

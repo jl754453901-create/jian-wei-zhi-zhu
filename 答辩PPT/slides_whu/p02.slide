@@ -1,0 +1,78 @@
+<Slide style={{ width: 1280, height: 720, padding: '24px 52px', background: '#FFFFFF' }}>
+  <Image src="assets/whu_emblem.png" style={{ position: 'absolute', top: 24, right: 44, width: 38, height: 38 }} />
+  <Box style={{ height: 52, flexDirection: 'column', justifyContent: 'space-between' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 7, height: 28, background: '#115740' }} />
+      <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#0B3D2E' }}>痛点与创新：让不懂财报的人也能做年报研究</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D8E0DB', width: '100%' }} />
+  </Box>
+
+  <Box style={{ marginTop: 14, height: 330, flexDirection: 'row', gap: 18 }}>
+    <Box style={{ flex: 1, background: '#FBF7F5', border: '1px solid #E8D9D2', borderRadius: 10, padding: 15, flexDirection: 'column', gap: 10 }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#A8452F' }}>现实痛点</Text>
+      {[
+        ['01', '年报厚重，普通人读不懂', '156 份年报、531,865 个数字格，读不懂。'],
+        ['02', '提问门槛高', '查指标要先懂字段名、口径和年份。'],
+        ['03', '结论不可核验', '手工拼表难回溯，交给大模型又可能编数。'],
+      ].map((k, i) => (
+        <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+          <Box style={{ width: 26, height: 26, background: '#A8452F', borderRadius: 5, justifyContent: 'center', alignItems: 'center' }}>
+            <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>{k[0]}</Text>
+          </Box>
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 3 }}>
+            <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230' }}>{k[1]}</Text>
+            <Text style={{ fontSize: 19, color: '#4A5568', lineHeight: 1.5 }}>{k[2]}</Text>
+          </Box>
+        </Box>
+      ))}
+      <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: '8px 12px', marginTop: 'auto' }}>
+        <Text style={{ fontSize: 18, color: '#A8452F', fontWeight: 'bold' }}>核心矛盾：想问一个简单问题，却要先成为财务专家</Text>
+      </Box>
+    </Box>
+
+    <Box style={{ flex: 1, background: '#F4F8F6', border: '1px solid #C9DDD2', borderRadius: 10, padding: 15, flexDirection: 'column', gap: 10 }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#115740' }}>我们的做法</Text>
+      {[
+        ['01', '自然语言提问', '说“比较美的、格力、海尔 2024 净利率”即可。'],
+        ['02', '只用真实年报数据', '数值来自披露原文，附 PDF 页码与坐标。'],
+        ['03', '独立计算，数据不进模型', '独立算法计算，模型只消费证据包。'],
+        ['04', '自动生成研究报告', '按券商研报结构成文，可导出 PDF。'],
+      ].map((k, i) => (
+        <Box key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+          <Box style={{ width: 26, height: 26, background: '#115740', borderRadius: 5, justifyContent: 'center', alignItems: 'center' }}>
+            <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>{k[0]}</Text>
+          </Box>
+          <Box style={{ flex: 1, flexDirection: 'column', gap: 3 }}>
+            <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230' }}>{k[1]}</Text>
+            <Text style={{ fontSize: 19, color: '#4A5568', lineHeight: 1.5 }}>{k[2]}</Text>
+          </Box>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+
+  <Box style={{ marginTop: 12, height: 196, border: '1px solid #D8E0DB', borderRadius: 10, padding: 8, flexDirection: 'column', gap: 4 }}>
+    <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0B3D2E' }}>同一件事，两种做法</Text>
+    <Table
+      style={{ width: '100%', height: 150 }}
+      defaultTextStyle={{ fontSize: 19, textAlign: 'center', color: '#1A2230' }}
+      defaultCellStyle={{ border: { left: { width: 1, color: '#E4EBE7' }, right: { width: 1, color: '#E4EBE7' }, top: { width: 1, color: '#E4EBE7' }, bottom: { width: 1, color: '#E4EBE7' } } }}
+      cells={[
+        [
+          { text: '环节', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+          { text: '传统人工方式', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#A8452F' } } },
+          { text: '见微知著', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#115740' } } },
+        ],
+        ['取数', '逐份 PDF 翻表、复制粘贴', '图谱一次检索，返回宽表'],
+        ['计算', 'Excel 手算，过程难复现', '独立算法计算，步骤可复算'],
+        ['核验', '凭经验判断，难回溯', '数字回指 PDF 页序与单元格坐标'],
+      ]}
+    />
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 10, left: 52, right: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>见微知著 · 武汉大学</Text>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>02</Text>
+  </Box>
+</Slide>

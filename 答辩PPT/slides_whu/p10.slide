@@ -1,0 +1,106 @@
+<Slide style={{ width: 1280, height: 720, padding: '24px 52px', background: '#FFFFFF' }}>
+  <Image src="assets/whu_emblem.png" style={{ position: 'absolute', top: 24, right: 44, width: 38, height: 38 }} />
+  <Box style={{ height: 52, flexDirection: 'column', justifyContent: 'space-between' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 7, height: 28, background: '#115740' }} />
+      <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#0B3D2E' }}>第七层 · 报告生成：有证据、有结构、有校验</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D8E0DB', width: '100%' }} />
+  </Box>
+
+  {/* 七组件流程 */}
+  <Box style={{ marginTop: 12, height: 78, background: '#F9FBFA', border: '1px solid #D8E0DB', borderRadius: 8, padding: '10px 12px', flexDirection: 'column', gap: 6 }}>
+    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#115740' }}>七个组件串成一条流水线</Text>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+      {['证据包构建', '提纲规划', '研报样本库', '正文生成', '表述校验', '事实校验', 'PDF 导出'].map((t, i) => (
+        <Box key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+          <Box style={{ background: i === 4 || i === 5 ? '#C9A227' : '#115740', borderRadius: 4, padding: '5px 9px' }}>
+            <Text style={{ fontSize: 17, fontWeight: 'bold', color: i === 4 || i === 5 ? '#1A2230' : '#FFFFFF' }}>{t}</Text>
+          </Box>
+          {i < 6 && <Text style={{ fontSize: 17, color: '#2E7D5B' }}>›</Text>}
+        </Box>
+      ))}
+    </Box>
+  </Box>
+
+  <Box style={{ marginTop: 10, height: 369, flexDirection: 'row', gap: 16 }}>
+    {/* 七章节 */}
+    <Box style={{ flex: 1.05, border: '1px solid #D8E0DB', borderRadius: 8, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#115740' }}>固定七章节，先定结构再写正文</Text>
+      <Table
+        style={{ width: '100%', height: 272 }}
+        defaultTextStyle={{ fontSize: 16.5, textAlign: 'left', color: '#1A2230' }}
+        defaultCellStyle={{ border: { left: { width: 1, color: '#E4EBE7' }, right: { width: 1, color: '#E4EBE7' }, top: { width: 1, color: '#E4EBE7' }, bottom: { width: 1, color: '#E4EBE7' } } }}
+        cells={[
+          [{ text: '章节', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } }],
+          ['摘要与研究问题'],
+          ['事实基础与研究设计'],
+          ['现象：行业与公司表现'],
+          ['机制：为什么会出现'],
+          ['比较与替代解释'],
+          ['研究结论与跟踪框架'],
+          ['风险、局限与数据需求'],
+        ]}
+      />
+      <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.45 }}>
+        每章规定证据范围与「必须回答」，避免堆表格、避免一坨文字。
+      </Text>
+    </Box>
+
+    {/* 校验与取优 */}
+    <Box style={{ flex: 1.2, border: '1px solid #D8E0DB', borderRadius: 8, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#115740' }}>双校验：表述 8 条 + 事实白名单</Text>
+      <Box style={{ flexDirection: 'row', gap: 8 }}>
+        <Box style={{ flex: 1, background: '#EAF2EE', borderRadius: 6, padding: 8 }}>
+          <Text style={{ fontSize: 16.5, color: '#0B3D2E', lineHeight: 1.6 }}>
+            R1 超长小数 · R2 元话语<br />
+            R3 软化词 · R4 结论强度<br />
+            R5 免责密度 · R6 裸金额<br />
+            R7 段落超长 · R8 数字过密
+          </Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#FBF7F5', borderRadius: 6, padding: 8 }}>
+          <Text style={{ fontSize: 16.5, color: '#4A5568', lineHeight: 1.6 }}>
+            数字白名单：报告中的数字必须在证据包内出现<br />
+            出处留痕：正文不标来源，证据包内可追溯<br />
+            过度确定：出现“必然/保证”即警告
+          </Text>
+        </Box>
+      </Box>
+      <Box style={{ background: '#0B3D2E', borderRadius: 6, padding: 9, flexDirection: 'column', gap: 3 }}>
+        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#C9E0D4' }}>两版对比取优：初稿 vs 修订稿</Text>
+        <Text style={{ fontSize: 16, color: '#D8E8E0', lineHeight: 1.55 }}>
+          初稿打分 → 修订稿再打分 → 高分替换，同分保留初稿。
+          质检只评估表述，不改写数据结论；修订失败也返回初稿，交付不被阻断。
+        </Text>
+      </Box>
+      <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.45, marginTop: 'auto' }}>
+        导出：A4 中文排版，正文 10.5pt / 行距 17，一级标题 15.5pt，二级 12pt，支持表格与列表。
+      </Text>
+    </Box>
+  </Box>
+
+  {/* 证据包五约束 */}
+  <Box style={{ marginTop: 12, height: 136, background: '#F4F8F6', border: '1px solid #C9DDD2', borderRadius: 8, padding: 12, flexDirection: 'column', gap: 7 }}>
+    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#115740' }}>证据包的五条硬约束：模型看到的是证据，不是年报全文</Text>
+    <Box style={{ flexDirection: 'row', gap: 10 }}>
+      {[
+        ['只用包内数字', '不得补造任何数值'],
+        ['无证据标推测', '原因无依据即写待验证'],
+        ['说明假设与口径', '历史披露与估计分开'],
+        ['重述差异要点明', '跨年报计算结果可能不同'],
+        ['出处包内留痕', '正文不标来源，可回查证据包'],
+      ].map((k, i) => (
+        <Box key={i} style={{ flex: 1, background: '#FFFFFF', borderRadius: 6, padding: '8px 10px', border: '1px solid #D8E0DB' }}>
+          <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0B3D2E' }}>{i + 1}. {k[0]}</Text>
+          <Text style={{ fontSize: 15.5, color: '#4A5568', lineHeight: 1.4, marginTop: 2 }}>{k[1]}</Text>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 10, left: 52, right: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>见微知著 · 武汉大学</Text>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>11</Text>
+  </Box>
+</Slide>

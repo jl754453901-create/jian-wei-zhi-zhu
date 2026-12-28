@@ -1,0 +1,93 @@
+<Slide style={{ width: 1280, height: 720, padding: '24px 52px', background: '#FFFFFF' }}>
+  <Image src="assets/whu_emblem.png" style={{ position: 'absolute', top: 24, right: 44, width: 38, height: 38 }} />
+  <Box style={{ height: 52, flexDirection: 'column', justifyContent: 'space-between' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 7, height: 28, background: '#115740' }} />
+      <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#0B3D2E' }}>第三层 · 需求拆分：把意图翻译成可执行子任务</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D8E0DB', width: '100%' }} />
+  </Box>
+
+  <Box style={{ marginTop: 14, height: 373, flexDirection: 'row', gap: 18 }}>
+    {/* 派生指标还原 */}
+    <Box style={{ flex: 1, background: '#F9FBFA', border: '1px solid #D8E0DB', borderRadius: 10, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>派生指标还原：库里没有的字段，靠依赖算出来</Text>
+      <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D8E0DB', borderRadius: 8 }}>
+        <svg width={530} height={256} viewBox='0 0 530 256'>
+          {[
+            [8, '净利率', '归属于上市公司股东的净利润', '营业收入'],
+            [88, '现金流收入比', '经营活动产生的现金流量净额', '营业收入'],
+            [168, '现金流利润比', '经营活动产生的现金流量净额', '归属于上市公司股东的净利润'],
+          ].map((n, i) => (
+            <g key={i}>
+              <rect x={10} y={n[0]} width={104} height={62} rx={7} fill='#0B3D2E' />
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={62} y={n[0] + 26} textAnchor='middle' fontSize={18} fontWeight='bold' fill='#FFFFFF'>{n[1]}</text>
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={62} y={n[0] + 45} textAnchor='middle' fontSize={14} fill='#A9C4B8'>派生指标</text>
+
+              <rect x={146} y={n[0] + 2} width={368} height={24} rx={4} fill='#EAF2EE' stroke='#C9DDD2' strokeWidth={1} />
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={152} y={n[0] + 18} fontSize={15} fill='#0B3D2E'>分子：{n[2]}</text>
+
+              <rect x={146} y={n[0] + 34} width={368} height={24} rx={4} fill='#F4F8F6' stroke='#C9DDD2' strokeWidth={1} />
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={152} y={n[0] + 50} fontSize={15} fill='#0B3D2E'>分母：{n[3]}</text>
+
+              <path d={`M114 ${n[0] + 31} L142 ${n[0] + 31}`} stroke='#2E7D5B' strokeWidth={1.5} markerEnd='url(#a6)' />
+              
+            </g>
+          ))}
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={10} y={246} fontSize={15} fill='#8B97A8'>依赖名与图谱指标定义逐字一致；对不上就静默跳过，所以必须校验</text>
+          <defs><marker id='a6' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0 0 L7 3.5 L0 7 z' fill='#2E7D5B' /></marker></defs>
+        </svg>
+      </Box>
+    </Box>
+
+    {/* 13 类子任务 */}
+    <Box style={{ flex: 1, background: '#F4F8F6', border: '1px solid #C9DDD2', borderRadius: 10, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>按意图分派到 13 类子任务</Text>
+      <Table
+        style={{ width: '100%', height: 248 }}
+        defaultTextStyle={{ fontSize: 17, textAlign: 'center', color: '#1A2230' }}
+        defaultCellStyle={{ border: { left: { width: 1, color: '#E4EBE7' }, right: { width: 1, color: '#E4EBE7' }, top: { width: 1, color: '#E4EBE7' }, bottom: { width: 1, color: '#E4EBE7' } } }}
+        cells={[
+          [
+            { text: '意图', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+            { text: '产出子任务', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+            { text: '关键参数', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+          ],
+          ['增长分析', '计算增长率', '当前期 / 对比期'],
+          ['盈利能力', '计算净利率、比较 ROE', '分子 / 分母'],
+          ['现金流分析', '现金收入比、现金利润比', '现金流 / 收入 / 利润'],
+          ['规模比较', '横向比较指标集', '指标字段 / 比较对象'],
+          ['综合评价', '构造综合评价指标集', '至少两个指标'],
+          ['相关 / 回归 / 聚类', '检验相关性、构造变量', '字段组合'],
+        ]}
+      />
+      <Text style={{ fontSize: 17.5, color: '#4A5568', lineHeight: 1.5 }}>
+        每个分支负责把参数名填对，例如净利率必须落到「分子=净利润、分母=营业收入」，而不是笼统的“分析盈利能力”。
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ marginTop: 12, height: 184, flexDirection: 'row', gap: 16 }}>
+    <Box style={{ flex: 1, border: '1px solid #D8E0DB', borderRadius: 8, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#115740' }}>缺口显式化</Text>
+      <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.55 }}>
+        字段不够时不硬凑，直接写进「数据需求」：需要什么、为什么缺。例如“增长率至少需要两个期间的数据”。
+        反过来，若只是缺“分析指标”且语义层已补齐，则改回「已识别」，不拦用户。
+      </Text>
+    </Box>
+    <Box style={{ flex: 1.15, background: '#0B3D2E', borderRadius: 8, padding: 12, flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#C9E0D4' }}>输出：子任务清单（片段）</Text>
+      <Text style={{ fontSize: 16, color: '#D8E8E0', lineHeight: 1.6, fontFamily: 'Consolas, monospace' }}>
+        {`[{"子任务":"计算增长率","当前字段":"营业收入_2024",`}<br />
+        {`  "对比字段":"营业收入_2023"},`}<br />
+        {` {"子任务":"计算净利率","分子":"…净利润_2024",`}<br />
+        {`  "分母":"营业收入_2024"}]`}
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 10, left: 52, right: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>见微知著 · 武汉大学</Text>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>06</Text>
+  </Box>
+</Slide>

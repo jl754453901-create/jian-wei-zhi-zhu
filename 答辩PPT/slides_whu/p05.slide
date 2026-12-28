@@ -1,0 +1,107 @@
+<Slide style={{ width: 1280, height: 720, padding: '24px 52px', background: '#FFFFFF' }}>
+  <Image src="assets/whu_emblem.png" style={{ position: 'absolute', top: 24, right: 44, width: 38, height: 38 }} />
+  <Box style={{ height: 52, flexDirection: 'column', justifyContent: 'space-between' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 7, height: 28, background: '#115740' }} />
+      <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#0B3D2E' }}>第二层 · 意图识别：把中文问题变成结构化需求</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D8E0DB', width: '100%' }} />
+  </Box>
+
+  <Box style={{ marginTop: 14, height: 356, flexDirection: 'row', gap: 18 }}>
+    {/* 识别流程 */}
+    <Box style={{ flex: 1, background: '#F9FBFA', border: '1px solid #D8E0DB', borderRadius: 10, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>三路识别，融合裁决</Text>
+      <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D8E0DB', borderRadius: 8 }}>
+        <svg width={530} height={236} viewBox='0 0 530 236'>
+          <rect x={14} y={88} width={104} height={56} rx={8} fill='#115740' />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={66} y={112} textAnchor='middle' fontSize={18} fontWeight='bold' fill='#FFFFFF'>中文问题</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={66} y={130} textAnchor='middle' fontSize={15} fill='#C9E0D4'>自然语言</text>
+
+          {[
+            [46, '规则模式', '13 类意图关键词'],
+            [98, '同义词词典', '18 类字段归一'],
+            [150, '任务目录', '16 项 + 100 题'],
+          ].map((n, i) => (
+            <g key={i}>
+              <rect x={164} y={n[0]} width={128} height={40} rx={6} fill='#EAF2EE' stroke='#115740' strokeWidth={1} />
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={228} y={n[0] + 17} textAnchor='middle' fontSize={17} fontWeight='bold' fill='#0B3D2E'>{n[1]}</text>
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={228} y={n[0] + 31} textAnchor='middle' fontSize={15} fill='#4A5568'>{n[2]}</text>
+              <path d={`M118 116 Q140 116 160 ${n[0] + 20}`} stroke='#2E7D5B' strokeWidth={1.2} fill='none' markerEnd='url(#a1)' />
+            </g>
+          ))}
+
+          <rect x={330} y={88} width={88} height={56} rx={6} fill='#C9A227' />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={374} y={110} textAnchor='middle' fontSize={17} fontWeight='bold' fill='#1A2230'>融合裁决</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={374} y={128} textAnchor='middle' fontSize={15} fill='#4A3A10'>逐项校验</text>
+          {[66, 118, 170].map((y, i) => (
+            <path key={i} d={`M292 ${y + 20} Q312 ${y + 20} 328 116`} stroke='#2E7D5B' strokeWidth={1.2} fill='none' markerEnd='url(#a1)' />
+          ))}
+
+          <rect x={456} y={76} width={66} height={80} rx={8} fill='#0B3D2E' />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={489} y={102} textAnchor='middle' fontSize={16} fontWeight='bold' fill='#FFFFFF'>结构化</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={489} y={118} textAnchor='middle' fontSize={16} fontWeight='bold' fill='#FFFFFF'>意图</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={489} y={136} textAnchor='middle' fontSize={14} fill='#A9C4B8'>8 个字段</text>
+          <path d='M418 116 L452 116' stroke='#0B3D2E' strokeWidth={1.5} markerEnd='url(#a1)' />
+          <defs><marker id='a1' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0 0 L7 3.5 L0 7 z' fill='#2E7D5B' /></marker></defs>
+
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={14} y={210} fontSize={15} fill='#8B97A8'>三路结果必须落在图谱目录内：公司 32 家、字段 480 个、指标 101 项</text>
+        </svg>
+      </Box>
+    </Box>
+
+    {/* 意图类型 */}
+    <Box style={{ flex: 1, background: '#F4F8F6', border: '1px solid #C9DDD2', borderRadius: 10, padding: 12, flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>13 类意图模式 + 待澄清兜底</Text>
+      <Box style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+        {['增长分析', '盈利能力', '现金流分析', '规模比较', '相关性分析', '回归分析', '异常检测', '聚类分析', '综合评价', '趋势分析', '描述统计', '投资筛选', '数据质量'].map((t, i) => (
+          <Box key={i} style={{ background: '#FFFFFF', border: '1px solid #C9DDD2', borderRadius: 4, padding: '4px 8px' }}>
+            <Text style={{ fontSize: 17, color: '#0B3D2E' }}>{t}</Text>
+          </Box>
+        ))}
+        <Box style={{ background: '#A8452F', borderRadius: 4, padding: '4px 8px' }}>
+          <Text style={{ fontSize: 17, color: '#FFFFFF' }}>待澄清</Text>
+        </Box>
+      </Box>
+      <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.5 }}>
+        另有 4 种输出形式（排名 / 对比表 / 趋势 / 解释）、18 类字段同义词、定向人工筛选的 100 个常见问题，
+        共同把口语表达对到标准字段与任务身份上。
+      </Text>
+      <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: '8px 10px', marginTop: 'auto' }}>
+        <Text style={{ fontSize: 17, color: '#0B3D2E', fontWeight: 'bold' }}>
+          输出：任务类型 · 对象 · 指标字段 · 年份 · 比较方式 · 输出形式 · 置信度 · 缺失信息
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+
+  <Box style={{ marginTop: 12, height: 206, flexDirection: 'row', gap: 16 }}>
+    <Box style={{ flex: 1.2, background: '#0B3D2E', borderRadius: 8, padding: 12, flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#C9E0D4' }}>结构化输出示例</Text>
+      <Text style={{ fontSize: 16.5, color: '#D8E8E0', lineHeight: 1.4, fontFamily: 'Consolas, monospace' }}>
+        {`{"状态":"已识别","任务类型":"增长分析",`}<br />
+        {`"对象":["格力电器","美的集团","海尔智家"],`}<br />
+        {`"指标":["营业收入_2024","营业收入_2023"],`}<br />
+        {`"分析动作":"横向比较","输出形式":"对比表",`}<br />
+        {`"置信度":0.91,"缺失信息":[]}`}
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, border: '1px solid #D8E0DB', borderRadius: 8, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#115740' }}>大模型只给候选，不给结论</Text>
+      <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.55 }}>
+        模型只输出候选任务，须过三道校验：任务 ID、指标字段、公司都在目录内；任一不过即丢弃，回退规则识别。
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, border: '1px solid #D8E0DB', borderRadius: 8, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#115740' }}>这一层只做理解</Text>
+      <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.55 }}>
+        不选工具、不读数据、不计算，只把中文问题变成有字段、有年份、有任务身份的结构化需求。
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 10, left: 52, right: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>见微知著 · 武汉大学</Text>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>05</Text>
+  </Box>
+</Slide>

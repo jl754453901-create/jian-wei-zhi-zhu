@@ -1,0 +1,63 @@
+<Slide style={{ width: 1280, height: 720, padding: '24px 52px', background: '#FFFFFF' }}>
+  <Image src="assets/whu_emblem.png" style={{ position: 'absolute', top: 24, right: 44, width: 38, height: 38 }} />
+  <Box style={{ height: 52, flexDirection: 'column', justifyContent: 'space-between' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 7, height: 28, background: '#115740' }} />
+      <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#0B3D2E' }}>展望：从一个数字，看到一家公司的问题</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D8E0DB', width: '100%' }} />
+  </Box>
+
+  <Box style={{ marginTop: 14, height: 234, flexDirection: 'row', gap: 16 }}>
+    {[
+      ['01', '从小指标识别大问题', '毛利率连续两季下滑、经营现金流与净利润背离、资产扩张快于收入——这些单点异常目前要人工发现。下一步让异常检测、趋势断点、指标背离三类工具联动，自动生成“值得追查的线索”，而不是等用户提问。'],
+      ['02', '从历史表现到合理预判', '在现有增长率与现金流工具之上，接入情景分析与敏感性分析：给定收入增速、费用率、现金流三个假设，输出不同情景下的结果区间，并标明哪些结论会被新数据推翻。'],
+      ['03', '从单行业到可迁移', '把“年报表格解析 + 五段唯一键 + 图谱建模”做成可配置流程：换一个行业只需换指标词典与表格模板，Agent 的七层链路与评测集可以整体复用。'],
+    ].map((k, i) => (
+      <Box key={i} style={{ flex: 1, background: i === 0 ? '#F4F8F6' : '#F9FBFA', border: '1px solid #C9DDD2', borderRadius: 10, padding: 14, flexDirection: 'column', gap: 8 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <Box style={{ width: 30, height: 30, background: '#115740', borderRadius: 5, justifyContent: 'center', alignItems: 'center' }}>
+            <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF' }}>{k[0]}</Text>
+          </Box>
+          <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0B3D2E' }}>{k[1]}</Text>
+        </Box>
+        <Text style={{ fontSize: 17.5, color: '#4A5568', lineHeight: 1.6 }}>{k[2]}</Text>
+      </Box>
+    ))}
+  </Box>
+
+  {/* 路线图 */}
+  <Box style={{ marginTop: 12, height: 252, background: '#F9FBFA', border: '1px solid #D8E0DB', borderRadius: 10, padding: 14 }}>
+    <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#115740', marginBottom: 6 }}>扩展路线：先把数据做厚，再把判断做深</Text>
+    <svg width={1100} height={196} viewBox='0 0 1100 196'>
+      <line x1={60} y1={54} x2={1040} y2={54} stroke='#C9DDD2' strokeWidth={3} />
+      {[
+        [90, '近期', '数据补厚', ['季度数据', '分业务 / 海外收入', '费用率与毛利率字段'], '#115740'],
+        [400, '中期', '判断做深', ['异常联动预警', '情景与敏感性分析', '文本证据入图'], '#2E7D5B'],
+        [710, '远期', '能力外延', ['多轮追问', '图表自动生成', '跨行业迁移'], '#C9A227'],
+      ].map((n, i) => (
+        <g key={i}>
+          <circle cx={n[0] + 100} cy={54} r={12} fill={n[4]} stroke='#FFFFFF' strokeWidth={3} />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={n[0] + 100} y={36} textAnchor='middle' fontSize={18} fontWeight='bold' fill='#0B3D2E'>{n[1]}</text>
+          <rect x={n[0]} y={78} width={220} height={104} rx={8} fill='#FFFFFF' stroke={n[4]} strokeWidth={1.2} />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={n[0] + 110} y={104} textAnchor='middle' fontSize={18} fontWeight='bold' fill={n[4]}>{n[2]}</text>
+          {n[3].map((t, j) => (
+            <text fontFamily='Microsoft YaHei, SimHei, sans-serif' key={j} x={n[0] + 110} y={120 + j * 20} textAnchor='middle' fontSize={16} fill='#4A5568'>· {t}</text>
+          ))}
+        </g>
+      ))}
+      <defs><marker id='a12' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0 0 L9 4.5 L0 9 z' fill='#C9DDD2' /></marker></defs>
+    </svg>
+  </Box>
+
+  <Box style={{ marginTop: 10, height: 76, background: '#0B3D2E', borderRadius: 8, justifyContent: 'center', alignItems: 'center', padding: '0 28px' }}>
+    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF', textAlign: 'center', lineHeight: 1.6 }}>
+      目标不是做一个会聊天的财报工具，而是让每个结论都能回到原表、让每次异常都能被提前看见
+    </Text>
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 10, left: 52, right: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>见微知著 · 武汉大学</Text>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>14</Text>
+  </Box>
+</Slide>

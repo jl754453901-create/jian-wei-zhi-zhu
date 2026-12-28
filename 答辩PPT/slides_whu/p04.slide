@@ -1,0 +1,97 @@
+<Slide style={{ width: 1280, height: 720, padding: '24px 52px', background: '#FFFFFF' }}>
+  <Image src="assets/whu_emblem.png" style={{ position: 'absolute', top: 24, right: 44, width: 38, height: 38 }} />
+  <Box style={{ height: 52, flexDirection: 'column', justifyContent: 'space-between' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 7, height: 28, background: '#115740' }} />
+      <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#0B3D2E' }}>第一层 · 用户交互：一句话进来，进度实时可见</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D8E0DB', width: '100%' }} />
+  </Box>
+
+  <Box style={{ marginTop: 14, height: 391, flexDirection: 'row', gap: 18 }}>
+    {/* 输入窗口 */}
+    <Box style={{ flex: 1, background: '#F4F8F6', border: '1px solid #C9DDD2', borderRadius: 10, padding: 14, flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>输入窗口 · 自然语言即可</Text>
+      <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D8E0DB', borderRadius: 8, overflow: 'hidden' }}>
+        <svg width={520} height={260} viewBox='0 0 520 260'>
+          <rect x={0} y={0} width={520} height={34} fill='#0B3D2E' />
+          <circle cx={18} cy={17} r={4} fill='#A8452F' />
+          <circle cx={32} cy={17} r={4} fill='#C9A227' />
+          <circle cx={46} cy={17} r={4} fill='#2E7D5B' />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={260} y={22} textAnchor='middle' fontSize={17} fill='#D8E8E0'>见微知著 · 年报分析</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={24} y={66} fontSize={17} fontWeight='bold' fill='#4A5568'>请输入你的研究问题</text>
+          <rect x={20} y={76} width={480} height={70} rx={6} fill='#F9FBFA' stroke='#C9DDD2' strokeWidth={1} />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={34} y={102} fontSize={18} fill='#1A2230'>比较美的、格力、海尔 2024 年的</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={34} y={124} fontSize={18} fill='#1A2230'>净利率和营收增长</text>
+          <rect x={20} y={160} width={480} height={30} rx={5} fill='#EAF2EE' />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={34} y={180} fontSize={16} fill='#4A5568'>示例：用同行视角分析海尔的盈利能力变化</text>
+          <rect x={20} y={202} width={480} height={30} rx={5} fill='#EAF2EE' />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={34} y={222} fontSize={16} fill='#4A5568'>示例：格力 2024 年营业收入是多少</text>
+          <rect x={380} y={212} width={110} height={0} fill='#115740' />
+          <rect x={20} y={240} width={120} height={0} fill='#115740' />
+        </svg>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 8 }}>
+        <Box style={{ flex: 1, background: '#115740', borderRadius: 6, padding: '7px 10px', justifyContent: 'center', alignItems: 'center' }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>提交分析</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #C9DDD2', borderRadius: 6, padding: '7px 10px', justifyContent: 'center', alignItems: 'center' }}>
+          <Text style={{ fontSize: 18, color: '#115740' }}>Web :8002 / 命令行</Text>
+        </Box>
+      </Box>
+    </Box>
+
+    {/* 实时进度 */}
+    <Box style={{ flex: 1, background: '#F9FBFA', border: '1px solid #D8E0DB', borderRadius: 10, padding: 14, flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>实时进度 · 每层都有回执</Text>
+      <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D8E0DB', borderRadius: 8 }}>
+        <svg width={520} height={260} viewBox='0 0 520 260'>
+          <rect x={24} y={20} width={472} height={16} rx={8} fill='#E4EBE7' />
+          <rect x={24} y={20} width={378} height={16} rx={8} fill='#115740' />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={496} y={33} textAnchor='end' fontSize={16} fontWeight='bold' fill='#115740'>82%</text>
+          {[
+            [30, '5%', '接收需求', '#115740'],
+            [110, '22%', '意图拆分', '#115740'],
+            [190, '48%', '图谱取数', '#115740'],
+            [270, '60%', '工具计算', '#115740'],
+            [350, '78%', '证据包', '#115740'],
+            [430, '82%', '撰写中', '#C9A227'],
+            [490, '96%', '完成', '#B8C4BE'],
+          ].map((n, i) => (
+            <g key={i}>
+              <circle cx={n[0]} cy={78} r={7} fill={n[3]} />
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={n[0]} y={106} textAnchor='middle' fontSize={15} fontWeight='bold' fill='#0B3D2E'>{n[1]}</text>
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={n[0]} y={122} textAnchor='middle' fontSize={15} fill='#4A5568'>{n[2]}</text>
+            </g>
+          ))}
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={24} y={150} fontSize={17} fontWeight='bold' fill='#4A5568'>当前阶段回执</text>
+          <rect x={24} y={160} width={472} height={76} rx={6} fill='#F4F8F6' stroke='#C9DDD2' strokeWidth={1} />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={38} y={180} fontSize={17} fill='#0B3D2E'>82% · 第 7 层：生成研究报告</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={38} y={200} fontSize={16} fill='#4A5568'>正在由大模型依据证据包撰写报告正文</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={38} y={222} fontSize={16} fill='#8B97A8'>下一步：表述质检 → 事实校验 → 导出 PDF</text>
+        </svg>
+      </Box>
+      <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.5 }}>
+        进度、阶段名、明细三元组逐步回调；Web 与命令行共用同一入口，任何一步失败也有交付物，不静默卡住。
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ marginTop: 12, height: 153, flexDirection: 'row', gap: 14 }}>
+    {[
+      ['两个入口，一个函数', 'Web 应用（FastAPI，8002 端口）与命令行最终都调用 run(question, generate, progress_callback)，不存在两套逻辑。'],
+      ['进度不是装饰', '13 个打点覆盖读目录、意图、规划、取数、计算、证据包、撰写、质检、校验，卡在哪一层一眼可见。'],
+      ['降级也要交付', '库不可用、检索为空都会交付缺口说明；模型不可用时交数据摘要。任何情况都有文件，不空手。'],
+    ].map((k, i) => (
+      <Box key={i} style={{ flex: 1, border: '1px solid #D8E0DB', borderRadius: 8, padding: 12, flexDirection: 'column', gap: 6 }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#115740' }}>{k[0]}</Text>
+        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.55 }}>{k[1]}</Text>
+      </Box>
+    ))}
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 10, left: 52, right: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>见微知著 · 武汉大学</Text>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>04</Text>
+  </Box>
+</Slide>

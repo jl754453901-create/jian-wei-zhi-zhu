@@ -1,0 +1,90 @@
+<Slide style={{ width: 1280, height: 720, padding: '24px 52px', background: '#FFFFFF' }}>
+  <Image src="assets/whu_emblem.png" style={{ position: 'absolute', top: 24, right: 44, width: 38, height: 38 }} />
+  <Box style={{ height: 52, flexDirection: 'column', justifyContent: 'space-between' }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <Box style={{ width: 7, height: 28, background: '#115740' }} />
+      <Text style={{ fontSize: 29, fontWeight: 'bold', color: '#0B3D2E' }}>第六层 · 工具执行：32 个独立算法，统一证据格式</Text>
+    </Box>
+    <Box style={{ height: 1, background: '#D8E0DB', width: '100%' }} />
+  </Box>
+
+  <Box style={{ marginTop: 14, height: 359, flexDirection: 'row', gap: 18 }}>
+    {/* 执行流程 */}
+    <Box style={{ flex: 1, background: '#F9FBFA', border: '1px solid #D8E0DB', borderRadius: 10, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>动态加载，逐个执行</Text>
+      <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D8E0DB', borderRadius: 8 }}>
+        <svg width={530} height={252} viewBox='0 0 530 252'>
+          {[
+            [12, '执行计划', '步骤 + 参数', '#115740'],
+            [128, '加载模块', 'importlib', '#2E7D5B'],
+            [244, '调用算法', 'analyze(df)', '#2E7D5B'],
+            [360, '统一契约', '9 个字段', '#C9A227'],
+          ].map((n, i) => (
+            <g key={i}>
+              <rect x={n[0]} y={30} width={104} height={64} rx={7} fill={n[3]} />
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={n[0] + 52} y={56} textAnchor='middle' fontSize={17} fontWeight='bold' fill={i === 3 ? '#1A2230' : '#FFFFFF'}>{n[1]}</text>
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={n[0] + 52} y={76} textAnchor='middle' fontSize={14} fill={i === 3 ? '#4A3A10' : '#D8E8E0'}>{n[2]}</text>
+              {i < 3 && <path d={`M${n[0] + 104} 62 L${n[0] + 118} 62`} stroke='#2E7D5B' strokeWidth={1.6} markerEnd='url(#a9)' />}
+            </g>
+          ))}
+          <defs><marker id='a9' markerWidth='7' markerHeight='7' refX='6' refY='3.5' orient='auto'><path d='M0 0 L7 3.5 L0 7 z' fill='#2E7D5B' /></marker></defs>
+
+          <rect x={12} y={116} width={452} height={76} rx={7} fill='#F4F8F6' stroke='#C9DDD2' strokeWidth={1} />
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={26} y={134} fontSize={15} fontWeight='bold' fill='#4A3A10'>统一返回契约（不同脚本都整理成同一种结构）</text>
+          {['状态', '工具名', '工具文件', '输入参数', '样本数', '结果', '证据', '警告', '错误'].map((t, i) => (
+            <g key={i}>
+              <rect x={26 + (i % 5) * 84} y={142 + Math.floor(i / 5) * 22} width={78} height={17} rx={3} fill='#FFFFFF' stroke='#D8E0DB' strokeWidth={0.8} />
+              <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={65 + (i % 5) * 84} y={154 + Math.floor(i / 5) * 22} textAnchor='middle' fontSize={13.5} fill='#0B3D2E'>{t}</text>
+            </g>
+          ))}
+
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={12} y={216} fontSize={15} fill='#8B97A8'>状态聚合：全部成功=成功；部分成功=部分成功；全部失败=失败</text>
+          <text fontFamily='Microsoft YaHei, SimHei, sans-serif' x={12} y={234} fontSize={15} fill='#8B97A8'>部分成功仍继续生成报告并标注缺口；全部失败则交付缺口说明</text>
+        </svg>
+      </Box>
+    </Box>
+
+    {/* 工具分组 */}
+    <Box style={{ flex: 1, background: '#F4F8F6', border: '1px solid #C9DDD2', borderRadius: 10, padding: 12, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#115740' }}>32 项工具，六个方向</Text>
+      <Table
+        style={{ width: '100%', height: 238 }}
+        defaultTextStyle={{ fontSize: 16.5, textAlign: 'center', color: '#1A2230' }}
+        defaultCellStyle={{ border: { left: { width: 1, color: '#E4EBE7' }, right: { width: 1, color: '#E4EBE7' }, top: { width: 1, color: '#E4EBE7' }, bottom: { width: 1, color: '#E4EBE7' } } }}
+        cells={[
+          [
+            { text: '方向', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+            { text: '代表工具', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0B3D2E' } } },
+          ],
+          ['数据基础', '数据读取 / 质量检查 / 缺失值 / 异常值 / 描述统计'],
+          ['财务分析', '增长率 / 财务比率 / 现金流质量 / 分组比较'],
+          ['统计检验', '相关性 / 假设检验 / 线性回归 / VIF / ADF / 格兰杰'],
+          ['计量模型', '面板固定效应 / 双重差分 / 工具变量'],
+          ['综合评价', 'TOPSIS / 熵权法 / PCA / 聚类 / 敏感性'],
+          ['预测与诊断', '时序趋势 / 预测比较 / 趋势断点 / 可信度评估'],
+        ]}
+      />
+      <Text style={{ fontSize: 17.5, color: '#4A5568', lineHeight: 1.5 }}>
+        工具是原子能力：每个只完成一种方法，不理解问题、不决定调用顺序；顺序由第四层规划。
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ marginTop: 12, height: 156, flexDirection: 'row', gap: 14 }}>
+    {[
+      ['模型不参与计算', '这一层没有任何大模型调用。它只执行第四层排好的步骤，数值全部由 Python 函数算出，结果可复现。'],
+      ['证据随结果走', '每个工具结果都带样本数、输入参数与输出字段，供第七层在证据包中逐条引用。'],
+      ['失败可定位', '工具异常会记录类型与消息，并标明是哪一步、哪个工具、什么参数，不会静默跳过。'],
+    ].map((k, i) => (
+      <Box key={i} style={{ flex: 1, border: '1px solid #D8E0DB', borderRadius: 8, padding: 12, flexDirection: 'column', gap: 6 }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#115740' }}>{k[0]}</Text>
+        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.55 }}>{k[1]}</Text>
+      </Box>
+    ))}
+  </Box>
+
+  <Box style={{ position: 'absolute', bottom: 10, left: 52, right: 52, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>见微知著 · 武汉大学</Text>
+    <Text style={{ fontSize: 16, color: '#8B97A8' }}>10</Text>
+  </Box>
+</Slide>

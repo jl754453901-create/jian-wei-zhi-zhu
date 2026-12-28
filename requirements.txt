@@ -1,0 +1,15 @@
+pandas
+numpy
+scipy
+statsmodels
+scikit-learn
+neo4j
+openai
+python-dotenv
+pypdf
+pymupdf
+reportlab
+fastapi
+uvicorn
+pydantic
+httpx
