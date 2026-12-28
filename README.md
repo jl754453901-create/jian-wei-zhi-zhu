@@ -69,9 +69,11 @@ pip install -r requirements.txt
 # 2. 配置（把 .env.example 复制为 .env 并填入模型与 Neo4j 连接）
 copy .env.example .env
 
-# 3. 启动 Neo4j 并导入图谱后运行
-python 启动.py          # 桌面入口
-# 或 Web：python Web应用/启动Web服务.py
+# 3. 启动 Neo4j（.env 里 NEO4J_URI 指向本地 7687）后运行
+python 调用逻辑/七层联调.py "比较格力电器、美的集团、海尔智家2024年的净利率"
+#   → 生成报告/*.pdf；也可 --no-report 只跑到第 6 层
+# Web：python Web应用/启动Web服务.py    → http://127.0.0.1:8002/
+# （启动.py 需要带 tkinter 的 Python 环境，跑桌面窗口用）
 ```
 
 > `.env`、公司年报 / 行研报告等原始语料（第三方版权 PDF）不入库，按 `.gitignore` 排除。
