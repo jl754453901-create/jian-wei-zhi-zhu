@@ -157,6 +157,10 @@ def _llm_steps(decomposition: dict[str, Any]) -> list[dict[str, Any]] | None:
             if normalized_args is None:
                 return None
             valid.append({"tool": step["tool"], "arguments": normalized_args})
+        # 模型给出的步骤如果全部没有可用参数（例如 财务比率分析{} ），这份计划无法落到具体字段，
+        # 直接判为无效，交给下面的确定性规划兜底。
+        if not valid or not any(step["arguments"] for step in valid):
+            return None
         return valid or None
     except Exception:
         return None
@@ -178,7 +182,10 @@ def plan_request(text: str, available_columns: list[str] | None = None,
                 elif isinstance(value, list):
                     retrieval_fields.extend(item for item in value if item in (available_columns or []))
             steps.append({"步骤": index, "状态": "待执行", "工具": tool_name, "工具文件": TOOLS[tool_name]["文件"], "参数": params, "依赖": ["数据检索", "数据质量检查"], "规划来源": "Doubao-Seed-Evolving"})
-        return {"状态": decomposition["状态"], "原始问题": text, "需求拆分": decomposition, "数据检索": {"对象": decomposition["意图"].get("对象", []), "字段": list(dict.fromkeys(retrieval_fields))}, "分析步骤": steps, "规划来源": "Doubao-Seed-Evolving", "说明": "模型生成计划，经过工具名称和参数结构校验。"}
+        retrieval_fields = list(dict.fromkeys(retrieval_fields))
+        # 模型计划里一个可用字段都没落到：回落确定性规划，避免第5层检索为空把整条链路打成降级稿。
+        if retrieval_fields or not available_columns:
+            return {"状态": decomposition["状态"], "原始问题": text, "需求拆分": decomposition, "数据检索": {"对象": decomposition["意图"].get("对象", []), "字段": retrieval_fields}, "分析步骤": steps, "规划来源": "Doubao-Seed-Evolving", "说明": "模型生成计划，经过工具名称和参数结构校验。"}
     steps = []
     retrieval_fields: list[str] = []
     for index, task in enumerate(decomposition.get("子任务", []), start=1):
