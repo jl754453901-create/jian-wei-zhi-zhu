@@ -274,6 +274,79 @@ def generate_report(evidence: dict[str, Any], progress_callback=None) -> dict[st
             "事实校验": validation, "表述质检": quality, "研报结构参考": style_reference, "生成模式": "chapter"}
 
 
+REVISION_PROMPT = """你是严谨的金融研究报告撰写助手。现在要在上一版研报的基础上做定向修订，不是从头重写。
+
+【原始研究问题】{question}
+【此前已生效的修改要求】（按时间顺序，全部仍需遵守；与本次要求冲突时以本次为准）
+{history_text}
+【本次修改要求】
+{instruction}
+【修订规则】
+1. 以「上一版研报」为底稿，只改本次要求涉及的部分；未要求改动的章节、段落、图表、表格与数字保持原样，不得顺手删改或重写全文。
+2. 所有数字与事实只能来自证据包或上一版研报中已有的数字，不得新增证据包之外的数字、来源或预测。若本次要求需要证据包之外的新数据，不要编造，改为在「风险、局限与数据需求」一节写明该数据缺口。
+3. 输出仍是 Markdown 完整全文（保留 # 主标题、## 章节、「图表N」编号与所有表格），不要输出解释、不要输出修改说明、不要用代码块包裹。
+4. 如果本次要求是压缩或扩写，按本次要求的目标篇幅执行；否则保持与上一版相当的篇幅。
+5. 若本次要求调整了结构（加章节、删章节、换重点），要相应调整受影响的论述与前后呼应，但不得改动证据包之外的事实。
+【证据包】
+{evidence}
+【上一版研报全文】
+{previous_report}
+直接输出修改后的研报全文。"""
+
+
+def revise_report(previous_report: str, instruction: str, evidence: dict[str, Any],
+                  history: list[str] | None = None, progress_callback=None) -> dict[str, Any]:
+    """在上一版研报基础上按新要求定向修订，返回与 generate_report 同结构的第 7 层报告。"""
+    def _emit(percent: int, stage: str, detail: str) -> None:
+        if progress_callback:
+            progress_callback(percent, stage, detail)
+
+    history = [item.strip() for item in (history or []) if item and item.strip()]
+    history_text = "\n".join(f"{i}. {item}" for i, item in enumerate(history, 1)) or "（无，这是第一次修改）"
+    _emit(84, "第7层：读取会话上下文", f"已载入 {len(history)} 条历史修改要求与上一版正文（{_han(previous_report):,} 字）")
+    prompt = REVISION_PROMPT.format(
+        question=json.dumps(evidence.get("用户问题", ""), ensure_ascii=False),
+        history_text=history_text,
+        instruction=instruction,
+        evidence=json.dumps(evidence, ensure_ascii=False),
+        previous_report=previous_report,
+    )
+    client = get_client("report")
+    reported_headings: set[str] = set()
+    last_chars = [0]
+
+    def _on_chunk(so_far: str) -> None:
+        for heading in re.findall(r"^#{1,3}\s+(.+)$", so_far, flags=re.MULTILINE):
+            key = heading.strip()
+            if key and key not in reported_headings:
+                reported_headings.add(key)
+                _emit(86, "第7层：大模型修订中", f"已写到「{key[:32]}」")
+        if len(so_far) - last_chars[0] >= 400:
+            last_chars[0] = len(so_far)
+            _emit(86, "第7层：大模型修订中", f"已修订 {_han(so_far):,} 字，新版正在成形")
+
+    revised = client.generate_text_stream("你是严谨的金融研究报告撰写助手。", prompt, on_chunk=_on_chunk)
+    revised = (revised or "").strip()
+    # 模型偶尔会用 ```markdown 围栏包住全文，去掉围栏再落盘
+    if revised.startswith("```"):
+        revised = re.sub(r"^```[a-zA-Z]*\n?", "", revised)
+        revised = re.sub(r"\n```\s*$", "", revised).strip()
+    prev_han, new_han = _han(previous_report), _han(revised)
+    if new_han < 200 or new_han < prev_han * 0.25:
+        raise ValueError(f"修订稿过短（{new_han} 字，上一版 {prev_han} 字），判定为无效输出")
+    _emit(90, "第7层：修订校验", f"上一版 {prev_han:,} 字 → 新版 {new_han:,} 字，正在校验数字与事实")
+    validation = validate_report(revised, evidence)
+    style_detail: dict[str, Any] = {"跳过自动改写": True}
+    try:
+        style_result = check_style(revised)
+        style_detail.update({"得分": score_style(style_result), "检项": style_result})
+    except Exception:
+        pass
+    return {"标题": "见微知著：数据驱动的行业研究报告", "提纲": [], "章节": [], "正文": revised,
+            "事实校验": validation, "表述质检": style_detail, "生成模式": "revision",
+            "修订字数": {"上一版": prev_han, "本版": new_han}}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(); parser.add_argument("evidence_json"); parser.add_argument("output_json")
     args = parser.parse_args(); evidence = json.loads(Path(args.evidence_json).read_text(encoding="utf-8")); result = generate_report(evidence); Path(args.output_json).write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")

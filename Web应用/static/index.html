@@ -3,70 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>见微知著 · 数据分析研报 Agent</title>
-  <link rel="stylesheet" href="/static/style.css?v=4">
+  <title>见微知著 · 多轮研报 Agent</title>
+  <link rel="stylesheet" href="/static/style.css?v=5">
 </head>
 <body>
-<div class="app">
-  <header class="topbar">
-    <div class="brand"><span class="brand-mark">见</span><div><b>见微知著</b><small>数据分析研报 Agent</small></div></div>
-    <div class="health" id="health"><span class="dot"></span><span id="healthText">正在检测服务…</span></div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-copy"><p class="eyebrow">NEO4J · SEVEN-LAYER AGENT · EVIDENCE</p>
-      <h1>从年报数据，到可核验的研究报告</h1>
-      <p class="lead">每一层都真实执行、每一步都留痕。报告里的数字来自图谱，不来自想象。</p></div>
-    <div class="metrics" id="metrics"><div class="metric"><b>—</b><small>公司</small></div>
-      <div class="metric"><b>—</b><small>指标</small></div>
-      <div class="metric"><b>—</b><small>年份</small></div></div>
-  </section>
-
-  <main class="grid">
-    <section class="card ask-card">
-      <div class="card-head"><h2>提出研究问题</h2><span class="tag">POST /api/reports</span></div>
-      <textarea id="question" placeholder="例如：哪家公司 2025 年营业收入增长最快？这种差异反映了什么经营特征？"></textarea>
-      <div class="examples"><span>试试：</span>
-        <button type="button" class="chip">那家公司25年增长最快</button>
-        <button type="button" class="chip">比较美的、格力、海尔的营收和净利率</button>
-        <button type="button" class="chip">哪家公司现金流质量最好</button>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">见</span>
+      <div><b>见微知著</b><small>多轮研报 Agent</small></div>
+    </div>
+    <button id="newChat" class="new-chat" type="button">＋ 新的研究</button>
+    <div class="side-label">研究会话</div>
+    <ul id="convList" class="conv-list"><li class="muted">加载中…</li></ul>
+    <div class="side-foot">
+      <div class="data-base" id="metrics">
+        <div><b>—</b><small>公司</small></div>
+        <div><b>—</b><small>指标</small></div>
+        <div><b>—</b><small>年份</small></div>
       </div>
-      <div class="actions"><button id="runButton" type="button" class="primary">生成研报 PDF</button>
-        <span id="hint" class="hint">将真实调用七层分析链路</span></div>
-      <div class="notice">问题若未指明指标，系统按图谱真实字段自动补全口径并在报告中说明，不会把追问推回给你。</div>
-    </section>
+      <div class="health" id="health"><span class="dot"></span><span id="healthText">正在检测服务…</span></div>
+    </div>
+  </aside>
 
-    <section class="card run-card">
-      <div class="card-head"><h2>真实执行状态</h2><span class="tag" id="jobTag">等待任务</span></div>
-      <div class="progress-line"><div class="bar"><div id="progressBar"></div></div><b id="percent">0%</b></div>
-      <div class="current"><b id="stage">等待任务</b><p id="detail">提交问题后，这里显示各层的实际进展。</p></div>
-      <ol id="steps" class="steps">
-        <li data-min="5"><span>01</span><div><b>接收需求</b><small>自然语言问题进入分析链路</small></div><em></em></li>
-        <li data-min="22"><span>02</span><div><b>意图识别与需求拆分</b><small>识别对象、指标和分析任务</small></div><em></em></li>
-        <li data-min="38"><span>03</span><div><b>分析规划</b><small>生成可执行工具调用计划</small></div><em></em></li>
-        <li data-min="48"><span>04</span><div><b>图谱数据检索</b><small>沿公司 / 指标 / 年份关系查询 Neo4j</small></div><em></em></li>
-        <li data-min="60"><span>05</span><div><b>工具执行</b><small>运行确定性分析工具</small></div><em></em></li>
-        <li data-min="82"><span>06</span><div><b>研究报告生成</b><small>大模型依据证据包撰写正文</small></div><em></em></li>
-        <li data-min="98"><span>07</span><div><b>PDF 导出</b><small>生成可下载报告文件</small></div><em></em></li>
-      </ol>
-      <details id="logBox" class="logbox"><summary>执行日志（<span id="logCount">0</span> 条）</summary><ol id="log"></ol></details>
-    </section>
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1 id="convTitle">新的研究</h1>
+        <span id="convMeta" class="meta"></span>
+      </div>
+      <div class="topbar-actions">
+        <a id="latestPdf" class="btn ghost hidden" target="_blank" rel="noopener">下载最新 PDF ↓</a>
+      </div>
+    </header>
 
-    <section class="card result-card">
-      <div class="card-head"><h2>报告结果</h2><a id="download" class="download hidden" href="#">下载 PDF ↓</a></div>
-      <div id="resultEmpty" class="empty"><b>还没有报告</b><p>完成任务后，正文摘要和下载入口会显示在这里。</p></div>
-      <div id="resultBody" class="result-body hidden"><h3 id="resultTitle">研报正文</h3>
-        <p id="resultNote" class="result-note hidden"></p>
-        <div id="resultText" class="result-text"></div></div>
-    </section>
+    <div id="thread" class="thread"></div>
 
-    <section class="card history-card">
-      <div class="card-head"><h2>最近任务</h2><button id="refreshHistory" type="button" class="ghost">刷新</button></div>
-      <ul id="history" class="history"><li class="muted">暂无任务</li></ul>
-    </section>
+    <div class="composer-wrap">
+      <div id="suggest" class="suggest"></div>
+      <form id="composer" class="composer">
+        <textarea id="input" rows="2" placeholder="描述你的研究需求，例如：比较美的集团、格力电器、海尔智家 2024 年的净利率"></textarea>
+        <button id="send" class="send" type="submit">生成研报</button>
+      </form>
+      <p class="composer-hint" id="hint">首轮将真实执行七层分析链路（Neo4j 检索 → 工具计算 → 大模型撰写）；生成后可继续提修改要求，系统会在上一版研报与证据包的基础上迭代出新版本。</p>
+    </div>
   </main>
-  <footer>见微知著 · FastAPI + Neo4j + 七层 Agent · 数字均可回溯至年报</footer>
 </div>
-<script src="/static/app.js?v=4"></script>
+<div id="toast" class="toast"></div>
+<script src="/static/app.js?v=5"></script>
 </body>
 </html>
