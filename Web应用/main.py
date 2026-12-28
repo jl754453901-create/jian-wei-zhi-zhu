@@ -177,13 +177,21 @@ def _load_sessions() -> None:
                 except (OSError, ValueError):
                     result = None
             status = turn.get("status", "completed")
+            if status == "running":
+                # 重启前没跑完的任务无法续跑：按未生效处理，不能被当成可用的修订基础
+                status = "failed"
+                turn["status"] = "failed"
+                turn["detail"] = turn.get("detail") or "服务重启时任务尚未完成，请重新提交"
+                _save_conversation(cid)
+            kind = turn.get("kind", "initial")
             JOBS[job_id] = {
                 "id": job_id, "label": f"#{len(JOBS) + 1:02d}", "question": conv.get("title", ""),
-                "instruction": turn.get("instruction", ""), "kind": turn.get("kind", "initial"),
+                "instruction": turn.get("instruction", ""), "kind": kind,
                 "version": turn.get("version", "v1"), "turn": turn.get("turn", 1),
                 "conversation_id": cid, "parent_job_id": turn.get("parent_job_id"),
+                "based_on_version": turn.get("based_on_version"),
                 "status": "completed", "revision_failed": status == "failed", "percent": 100,
-                "stage": "已完成" if status == "completed" else "修改未生效",
+                "stage": "已完成" if status == "completed" else ("修改未生效" if kind == "revision" else "任务未完成"),
                 "detail": turn.get("detail", ""), "events": [], "created_at": turn.get("created_at", ""),
                 "pdf_path": turn.get("pdf_path"), "json_path": json_path, "report": result,
             }

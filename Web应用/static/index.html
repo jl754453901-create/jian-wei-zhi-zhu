@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>见微知著 · 数据分析研报 Agent</title>
-  <link rel="stylesheet" href="/static/style.css?v=4">
+  <link rel="stylesheet" href="/static/style.css?v=5">
 </head>
 <body>
 <div class="app">
@@ -33,7 +33,7 @@
       </div>
       <div class="actions"><button id="runButton" type="button" class="primary">生成研报 PDF</button>
         <span id="hint" class="hint">将真实调用七层分析链路</span></div>
-      <div class="notice">问题若未指明指标，系统按图谱真实字段自动补全口径并在报告中说明，不会把追问推回给你。</div>
+      <div class="notice">问题若未指明指标，系统按图谱真实字段自动补全口径并在报告中说明，不会把追问推回给你。报告生成后可在下方「继续修改这份研报」里继续提要求，系统会在上一版基础上修订出 v2 / v3；在这里重新输入问题则开启一份全新研报。</div>
     </section>
 
     <section class="card run-card">
@@ -56,8 +56,25 @@
       <div class="card-head"><h2>报告结果</h2><a id="download" class="download hidden" href="#">下载 PDF ↓</a></div>
       <div id="resultEmpty" class="empty"><b>还没有报告</b><p>完成任务后，正文摘要和下载入口会显示在这里。</p></div>
       <div id="resultBody" class="result-body hidden"><h3 id="resultTitle">研报正文</h3>
+        <div id="versionBar" class="version-bar hidden"></div>
+        <p id="resultMeta" class="result-meta hidden"></p>
         <p id="resultNote" class="result-note hidden"></p>
-        <div id="resultText" class="result-text"></div></div>
+        <div id="resultText" class="result-text"></div>
+        <div id="reviseBox" class="revise hidden">
+          <div class="revise-head"><b>继续修改这份研报</b><span id="reviseBase" class="revise-base"></span></div>
+          <p class="revise-desc">上下文 = 上一版正文 + 原始证据包 + 历史修改要求。只改你要求涉及的部分，其余章节与数字保持原样。</p>
+          <textarea id="instruction" placeholder="例如：把结论章压缩到 800 字以内；增加一节现金流质量对比；语气更严谨一些，删掉软化词"></textarea>
+          <div class="examples"><span>常用修改：</span>
+            <button type="button" class="chip">把结论章压缩到 800 字以内</button>
+            <button type="button" class="chip">增加一节现金流质量对比</button>
+            <button type="button" class="chip">语气更严谨一些，删掉软化词</button>
+            <button type="button" class="chip">给每一章补一句核心结论的小结</button>
+          </div>
+          <div class="actions"><button id="reviseButton" type="button" class="primary">提交修改</button>
+            <span id="reviseHint" class="hint"></span></div>
+          <div id="reviseError" class="revise-error hidden"></div>
+        </div>
+      </div>
     </section>
 
     <section class="card history-card">
@@ -67,6 +84,6 @@
   </main>
   <footer>见微知著 · FastAPI + Neo4j + 七层 Agent · 数字均可回溯至年报</footer>
 </div>
-<script src="/static/app.js?v=4"></script>
+<script src="/static/app.js?v=5"></script>
 </body>
 </html>

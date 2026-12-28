@@ -77,6 +77,24 @@ textarea:focus{outline:2px solid #bfe0d5;border-color:var(--brand)}
 .history li span{float:right;color:var(--muted)}
 .history .muted{color:var(--muted);cursor:default}
 .ghost{border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 12px;font-size:12px;cursor:pointer;color:var(--muted)}
+/* ---- 多轮修订：版本条 / 当前版元信息 / 继续修改 ---- */
+.version-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 10px}
+.vpill{border:1px solid var(--line);background:#fbfcfd;color:#415563;border-radius:16px;padding:4px 11px;font-size:12px;line-height:1.4;cursor:pointer}
+.vpill:hover{border-color:var(--brand);color:var(--brand)}
+.vpill.active{background:#eaf4f0;border-color:var(--brand);color:var(--brand);font-weight:600}
+.vpill.running{background:#f0f7fb;border-color:#cfe5f4;color:var(--run)}
+.vpill.failed{background:#fdf4f3;border-color:#f0c9c5;color:#b4453d}
+.result-meta{margin:0 0 10px;font-size:12px;color:var(--muted);line-height:1.7}
+.result-meta b{color:var(--brand-2);font-weight:600}
+.revise{margin-top:16px;padding-top:15px;border-top:1px dashed var(--line)}
+.revise-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+.revise-head b{font-size:14px;color:var(--brand-2)}
+.revise-base{font-size:11.5px;color:var(--brand);background:#eaf4f0;border-radius:20px;padding:2px 9px;white-space:nowrap}
+.revise-desc{margin:0 0 10px;color:var(--muted);font-size:12px}
+.revise textarea{min-height:76px}
+.revise .actions{margin-top:8px;flex-wrap:wrap}
+.revise-error{margin-top:10px;padding:9px 12px;background:#fdf2f1;border:1px solid #f3cfcb;border-radius:8px;color:#a53c33;font-size:12px}
+.history li .ver{font-style:normal;display:inline-block;font-size:10.5px;line-height:1.5;padding:0 6px;margin-right:5px;border-radius:9px;background:#eaf4f0;color:var(--brand);vertical-align:1px}
 .hidden{display:none!important}
 footer{margin-top:26px;text-align:center;color:#93a1ad;font-size:11px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}.metrics{flex-wrap:wrap}}
