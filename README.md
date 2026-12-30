@@ -27,6 +27,15 @@
   → L7 报告生成：证据驱动的撰写与校验 → PDF
 ```
 
+## LangGraph 编排
+
+七层链路用 LangGraph `StateGraph` 编排（`调用逻辑/七层联调.py`：`AgentState` / `build_agent_graph()` / `AGENT_GRAPH`），对外 `run(question, generate=True, progress_callback=None)` 编译后 `invoke`，CLI 与 Web 入口保持不变。
+
+- **节点**：`load_catalog → plan → retrieve → execute → evidence → generate`，辅以 `report_retry` / `validate` / `finish` / `degrade`。
+- **共享状态**：`AgentState` 贯穿全程（问题、图谱目录、计划、检索结果、工具结果、证据包、输出等），节点只返回自己更新的字段。
+- **条件边**：`load_catalog / plan / retrieve / execute` 任一阶段失败（重试耗尽）→ `degrade` 统一降级成稿，不向调用方抛错；`generate` 报告撰写失败 → `report_retry → generate` 最多 3 次，欠费/鉴权类错误直接转数据成稿；正常完成 → `validate → finish`。
+- **进度回调**：节点内保留原 5%→96% 的进度打点，Web 端任务事件与 CLI 行为不变。
+
 ## 多轮修订与上下文管理
 
 支持在已生成的研报上继续提修改要求：先出 v1，之后可以继续提要求，系统在**上一版研报 + 原始证据包 + 历史修改要求**的基础上定向修订出 v2 / v3 …，每版独立留档。
@@ -57,7 +66,7 @@
 启动.py                 桌面入口（tkinter）
 启动Neo4j.bat           Neo4j 启动脚本
 意图识别/               L2 意图识别、L3 需求拆分
-调用逻辑/               L1 七层联调、L4 分析规划、L6 工具执行
+调用逻辑/               L1 七层联调（LangGraph StateGraph 编排）、L4 分析规划、L6 工具执行
 调用工具/               L6 的 32 个分析工具
 知识图谱/               L5 图谱查询层 graph_v7
 数据收集/               年报表格抽取、指标词典、数据点生成

@@ -22,6 +22,22 @@ import httpx
 
 
 class SevenLayerIntegrationTest(unittest.TestCase):
+    def test_langgraph_topology_and_degrade_route(self) -> None:
+        from 调用逻辑.七层联调 import AGENT_GRAPH
+
+        nodes = set(AGENT_GRAPH.get_graph().nodes)
+        self.assertTrue({"load_catalog", "plan", "retrieve", "execute", "evidence",
+                         "generate", "report_retry", "validate", "finish", "degrade"} <= nodes)
+
+        with patch("调用逻辑.七层联调.graph_catalog", side_effect=RuntimeError("neo4j down")), \
+             patch("调用逻辑.七层联调._retry_call", return_value=(None, RuntimeError("neo4j down"))), \
+             patch("调用逻辑.七层联调.dataset_brief", return_value={}), \
+             patch("调用逻辑.七层联调.offline_report", return_value={"正文": "离线成稿"}):
+            result = run("测试问题", generate=False)
+        self.assertEqual(result["状态"], "已交付")
+        self.assertEqual(result["降级阶段"], "第5层：数据检索")
+        self.assertEqual(result["交付类型"], "研报（数据成稿）")
+
     def test_ambiguous_growth_defaults_to_revenue(self) -> None:
         result = run("哪家公司2025年增长最快", generate=False)
 
